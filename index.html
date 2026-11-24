@@ -12,7 +12,7 @@
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2319312d'/%3E%3Cpath d='M16 6L26 16 16 26 6 16Z' fill='none' stroke='%23b7e3ba' stroke-width='2'/%3E%3C/svg%3E"
     />
-    <link rel="stylesheet" href="./css/style.css?v=20261117-6" />
+    <link rel="stylesheet" href="./css/style.css?v=20261124-1" />
   </head>
   <body>
     <header class="top">
@@ -22,6 +22,15 @@
         >
         <div class="header-actions">
           <span class="top-label">CHARACTER ARCHIVE</span>
+          <div id="backup-controls" class="backup-controls">
+            <button type="button" id="backup-save" class="backup-button" title="JSON 파일로 저장" aria-label="수련 상태와 우선순위 저장">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></svg>
+            </button>
+            <button type="button" id="backup-load" class="backup-button" title="JSON 파일 불러오기" aria-label="수련 상태와 우선순위 불러오기">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-1"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M2 15h10"/><path d="m9 18 3-3-3-3"/></svg>
+            </button>
+            <input type="file" id="backup-file" accept=".json,application/json" hidden />
+          </div>
           <button
             type="button"
             id="priority-toggle"
@@ -33,6 +42,7 @@
         </div>
       </div>
     </header>
+    <p id="backup-status" class="backup-status" role="status" aria-live="polite"></p>
     <div id="workspace" class="workspace">
       <main>
         <section id="home">
@@ -55,6 +65,6 @@
       </main>
       <aside id="priority-panel" class="priority-shell" aria-hidden="true" inert></aside>
     </div>
-    <script type="module" src="./js/main.js?v=20261117-5"></script>
+    <script type="module" src="./js/main.js?v=20261124-1"></script>
   </body>
 </html>

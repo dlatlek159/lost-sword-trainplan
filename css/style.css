@@ -274,6 +274,20 @@ p {
   font-size: 17px;
   margin: 8px 0;
 }
+.node-material {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 4px 8px 4px 0;
+  vertical-align: middle;
+  white-space: nowrap;
+  letter-spacing: normal;
+}
+.node-material img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
 .info p {
   font-size: 14px;
   color: var(--muted);
@@ -999,4 +1013,27 @@ p {
   .priority-open .profile > .portrait { grid-row: 1 / 4; }
   .priority-open .profile h2 { margin: 2px 0 8px; }
   .priority-open .profile .info { grid-column: 1 / -1; }
+}
+
+.backup-controls { display: flex; gap: 6px; }
+.backup-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 7px;
+  color: var(--green);
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.backup-button:hover { background: #edf3e8; }
+.backup-button:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.backup-status { margin: 12px 32px 0; font-size: 14px; color: var(--green); }
+.backup-status:empty { display: none; }
+@media (max-width: 600px) {
+  .top-inner { flex-wrap: wrap; gap: 10px; }
+  .header-actions { flex-wrap: wrap; }
 }

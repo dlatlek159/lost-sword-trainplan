@@ -1,13 +1,13 @@
-import { characters } from '../data/characters.js?v=20261117-5';
-import { nodeData } from '../data/nodeData.js?v=20261117-5';
-import { filterGroups } from '../data/filterOptions.js?v=20261117-5';
-import { createCharacterPortrait } from '../components/characterPortrait.js?v=20261117-5';
-import { renderNodeTree } from '../components/nodeTree.js?v=20261117-5';
+import { characters } from '../data/characters.js?v=20261124-1';
+import { nodeData } from '../data/nodeData.js?v=20261124-1';
+import { filterGroups } from '../data/filterOptions.js?v=20261124-1';
+import { createCharacterPortrait } from '../components/characterPortrait.js?v=20261124-1';
+import { renderNodeTree } from '../components/nodeTree.js?v=20261124-1';
 import {
   getActiveNodeIds,
   setActiveNodeIds,
   getTrainingSummary,
-} from '../state/trainingState.js?v=20261117-5';
+} from '../state/trainingState.js?v=20261124-1';
 
 export function renderCharacterDetail(container, characterId) {
   const character = characters.find((item) => item.id === characterId);
@@ -36,7 +36,7 @@ export function renderCharacterDetail(container, characterId) {
           <span>노드를 다시 누르면 해당 노드와 하위 경로가 비활성화됩니다.</span>
         </header>
         <div class="tree-scroll"><div class="tree" id="tree"></div></div>
-        <p class="tree-note">홀수 합류 스탯은 모든 캐릭터에게 공유됩니다. 초상화에서 전역·개인 효과를 확인하세요. 새로고침하면 수련 상태가 초기화됩니다.</p>
+        <p class="tree-note">홀수 합류 스탯은 모든 캐릭터에게 공유됩니다. 초상화에서 전역·개인 효과를 확인하세요. 수련 상태는 이 브라우저에 자동 저장됩니다.</p>
       </section>
     </div>
   `;
@@ -99,7 +99,19 @@ export function renderCharacterDetail(container, characterId) {
       const isPortrait = node.id === treeData.initialNodeId;
       description.kind.hidden = isPortrait;
       description.title.hidden = isPortrait;
-      description.kind.textContent = `재료 : ${node.materials ?? ''}`;
+      description.kind.replaceChildren(document.createTextNode('재료 : '));
+      for (const material of node.materials ?? []) {
+        const item = document.createElement('span');
+        item.className = 'node-material';
+        item.title = material.name;
+        const icon = document.createElement('img');
+        icon.src = material.image;
+        icon.alt = material.name;
+        icon.width = 24;
+        icon.height = 24;
+        item.append(icon, document.createTextNode(` × ${material.count}`));
+        description.kind.append(item);
+      }
       description.title.textContent = node.infoTitle ?? node.name;
       description.text.textContent = node.description;
     },

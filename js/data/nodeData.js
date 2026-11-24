@@ -1,5 +1,6 @@
-import { characters } from "./characters.js?v=20261117-5";
-import { smallNodeOptions, classSkills } from "./trainingData.js?v=20261117-5";
+import { characters } from "./characters.js?v=20261124-1";
+import { getNodeMaterials } from "./materialData.js?v=20261124-1";
+import { smallNodeOptions, classSkills } from "./trainingData.js?v=20261124-1";
 
 // advantage는 유리한 상대입니다. 반대 방향은 역상성이며 신성은 항상 중립입니다.
 export const elements = {
@@ -146,6 +147,7 @@ export function createCharacterTree(character) {
     }
     for (let col = 0; col < 3; col++) edges.push([`stage-${stage}-2-${col}`, id]);
   }
+  for (const node of nodes) node.materials = getNodeMaterials(character, node);
   return { height: 4430, initialNodeId: "start", nodes, edges };
 }
 export const nodeData = Object.fromEntries(

@@ -1,4 +1,4 @@
-import { characters } from "../data/characters.js?v=20261117-5";
+import { characters } from "../data/characters.js?v=20261124-1";
 
 export const PRIORITY_STORAGE_KEY = "character-archive.priority.v1";
 const validIds = new Set(characters.map((character) => character.id));
@@ -57,4 +57,9 @@ export function movePriority(id, targetIndex) {
 export function subscribePriority(listener) {
   listeners.add(listener);
   return () => listeners.delete(listener);
+}
+
+export function replacePriorityIds(ids) {
+  priorityIds = sanitize(ids);
+  publish();
 }

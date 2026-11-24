@@ -1,7 +1,7 @@
-import { characters } from "./data/characters.js?v=20261117-5";
-import { renderCharacterList } from "./pages/characterList.js?v=20261117-5";
-import { renderCharacterDetail } from "./pages/characterDetail.js?v=20261117-5";
-import { setPriorityPageVisible } from "./components/priorityPanel.js?v=20261117-5";
+import { characters } from "./data/characters.js?v=20261124-1";
+import { renderCharacterList } from "./pages/characterList.js?v=20261124-1";
+import { renderCharacterDetail } from "./pages/characterDetail.js?v=20261124-1";
+import { setPriorityPageVisible } from "./components/priorityPanel.js?v=20261124-1";
 
 export function route({ focus = false } = {}) {
   let id = window.location.hash.slice(1);
@@ -19,6 +19,8 @@ export function route({ focus = false } = {}) {
     window.history.replaceState(null, "", window.location.pathname + window.location.search);
   }
 
+  document.getElementById("backup-controls").hidden = Boolean(character);
+  document.getElementById("backup-status").textContent = "";
   home.hidden = Boolean(character);
   detail.hidden = !character;
   setPriorityPageVisible(true);

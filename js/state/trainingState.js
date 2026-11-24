@@ -1,7 +1,55 @@
-import { nodeData } from "../data/nodeData.js?v=20261117-5";
+import { nodeData } from "../data/nodeData.js?v=20261124-1";
 
-// 캐릭터 화면을 오가도 공유 효과를 유지합니다. 새로고침하면 초기화됩니다.
-const activeByCharacter = new Map();
+export const TRAINING_STORAGE_KEY = "character-archive.training.v1";
+
+// 알 수 없는 ID는 제외하고 선행 노드가 없는 활성 상태는 제거합니다.
+export function normalizeTrainingState(value) {
+  const result = {};
+  for (const [id, tree] of Object.entries(nodeData)) {
+    const valid = new Set(tree.nodes.map((node) => node.id));
+    const active = new Set(Array.isArray(value?.[id]) ? value[id].filter((node) => valid.has(node)) : []);
+    active.add(tree.initialNodeId);
+    let changed;
+    do {
+      changed = false;
+      for (const [parent, child] of tree.edges) {
+        if (active.has(child) && !active.has(parent)) {
+          active.delete(child);
+          changed = true;
+        }
+      }
+    } while (changed);
+    result[id] = [...active];
+  }
+  return result;
+}
+function restoreTraining() {
+  try {
+    return normalizeTrainingState(JSON.parse(localStorage.getItem(TRAINING_STORAGE_KEY)));
+  } catch {
+    return normalizeTrainingState({});
+  }
+}
+const activeByCharacter = new Map(
+  Object.entries(restoreTraining()).map(([id, nodes]) => [id, new Set(nodes)]),
+);
+export function getTrainingState() {
+  return Object.fromEntries([...activeByCharacter].map(([id, nodes]) => [id, [...nodes]]));
+}
+function saveTraining() {
+  try {
+    localStorage.setItem(TRAINING_STORAGE_KEY, JSON.stringify(getTrainingState()));
+  } catch {
+    // 저장소를 사용할 수 없어도 현재 화면의 조작과 JSON 백업은 유지합니다.
+  }
+}
+export function replaceTrainingState(value) {
+  const normalized = normalizeTrainingState(value);
+  activeByCharacter.clear();
+  for (const [id, nodes] of Object.entries(normalized)) activeByCharacter.set(id, new Set(nodes));
+  saveTraining();
+  trainingListeners.forEach((listener) => listener());
+}
 const trainingListeners = new Set();
 export function isTrainingComplete(characterId) {
   return getActiveNodeIds(characterId).has("merge-6");
@@ -14,7 +62,9 @@ export function getActiveNodeIds(characterId) {
   return new Set(activeByCharacter.get(characterId) ?? ["start"]);
 }
 export function setActiveNodeIds(characterId, ids) {
+  if (!Object.hasOwn(nodeData, characterId)) return;
   activeByCharacter.set(characterId, new Set(ids));
+  saveTraining();
   trainingListeners.forEach((listener) => listener(characterId));
 }
 function statOrder(stat) {
