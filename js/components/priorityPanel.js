@@ -1,13 +1,13 @@
-import { characters } from "../data/characters.js?v=20261124-1";
-import { createCharacterPortrait } from "./characterPortrait.js?v=20261124-1";
+import { characters } from "../data/characters.js?v=20261127-4";
+import { createCharacterPortrait } from "./characterPortrait.js?v=20261127-4";
 import {
   getPriorityIds,
   addPriority,
   removePriority,
   movePriority,
   subscribePriority,
-} from "../state/priorityState.js?v=20261124-1";
-import { isTrainingComplete, subscribeTraining } from "../state/trainingState.js?v=20261124-1";
+} from "../state/priorityState.js?v=20261127-4";
+import { isTrainingComplete, subscribeTraining } from "../state/trainingState.js?v=20261127-4";
 
 const DRAG_TYPE = "application/x-character-priority";
 const byId = new Map(characters.map((character) => [character.id, character]));
@@ -113,7 +113,7 @@ export function initPriorityPanel({ workspace, host, toggle }) {
       bindPriorityDragSource(handle, id, "list");
       const rank = document.createElement("span");
       rank.className = "priority-rank";
-      rank.textContent = `${index + 1}순위`;
+      rank.textContent = complete ? "" : `${index + 1}순위`;
       const portrait = createCharacterPortrait(character, characters.indexOf(character));
       portrait.classList.add("priority-portrait");
       const info = document.createElement("div");

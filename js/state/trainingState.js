@@ -1,4 +1,4 @@
-import { nodeData } from "../data/nodeData.js?v=20261124-1";
+import { nodeData } from "../data/nodeData.js?v=20261127-4";
 
 export const TRAINING_STORAGE_KEY = "character-archive.training.v1";
 
@@ -52,7 +52,7 @@ export function replaceTrainingState(value) {
 }
 const trainingListeners = new Set();
 export function isTrainingComplete(characterId) {
-  return getActiveNodeIds(characterId).has("merge-6");
+  return getActiveNodeIds(characterId).has("merge-7");
 }
 export function subscribeTraining(listener) {
   trainingListeners.add(listener);
@@ -114,4 +114,39 @@ export function getTrainingSummary(characterId) {
   ];
   if (skill) sections.push({ title: "[클래스 수련 스킬]", lines: [skill.name] });
   return sections;
+}
+
+// 진행 단계 → 행 → 열 순으로 가장 높은 활성 노드를 표시합니다.
+export function getTrainingProgressLabel(characterId) {
+  const tree = nodeData[characterId];
+  const active = getActiveNodeIds(characterId);
+  if (!tree) return "수련 x";
+  if (active.has("merge-7")) return "각성 완료";
+  for (let index = tree.nodes.length - 1; index >= 0; index--) {
+    const node = tree.nodes[index];
+    if (node.id !== tree.initialNodeId && active.has(node.id)) {
+      return node.progressLabel ?? node.kind;
+    }
+  }
+  return "수련 x";
+}
+
+// 마지막 전역 스탯까지 아직 활성화하지 않은 노드의 재화만 합산합니다.
+export function getRemainingTrainingMaterials(characterId) {
+  const tree = nodeData[characterId];
+  if (!tree) return [];
+  const active = getActiveNodeIds(characterId);
+  const totals = new Map();
+  for (const node of tree.nodes) {
+    if (active.has(node.id)) continue;
+    for (const material of node.materials ?? []) {
+      const total = totals.get(material.id) ?? { ...material, count: 0 };
+      total.count += material.count;
+      totals.set(material.id, total);
+    }
+  }
+  const order = ['Soul', 'RareSoul', 'SkillPage'];
+  const rank = (id) => order.includes(id) ? order.indexOf(id) : order.length;
+  return [...totals.values()].filter((material) => material.count > 0)
+    .sort((a, b) => rank(a.id) - rank(b.id));
 }

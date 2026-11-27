@@ -43,6 +43,11 @@ a:focus-visible {
   border-bottom: 1px solid var(--line);
   background: #fff;
 }
+body:has(#home:not([hidden])) > .top {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
 .top-inner {
   max-width: 1424px;
   height: 100%;
@@ -830,7 +835,7 @@ p {
   display: none;
 }
 .priority-item.is-complete .priority-portrait {
-  filter: blur(2px);
+  filter: grayscale(100%);
 }
 .priority-name {
   display: block;
@@ -1036,4 +1041,29 @@ p {
 @media (max-width: 600px) {
   .top-inner { flex-wrap: wrap; gap: 10px; }
   .header-actions { flex-wrap: wrap; }
+}
+
+/* 메인의 고정 헤더 높이와 패널 위아래 여백을 함께 확보합니다. */
+@media (min-width: 701px) {
+  body:has(#home:not([hidden])) .priority-shell {
+    top: 94px;
+  }
+  body:has(#home:not([hidden])) .priority-panel {
+    max-height: calc(100dvh - 142px);
+  }
+  .priority-dropzone {
+    min-height: 0;
+    flex: 1 1 auto;
+  }
+  .priority-heading,
+  .priority-help {
+    flex-shrink: 0;
+  }
+}
+
+/* 긴 수련 상태도 작은 카드에서 줄바꿈하여 표시합니다. */
+.character-name { flex-wrap: wrap; column-gap: 8px; row-gap: 2px; }
+.character-name span.character-training-progress {
+  display: inline;
+  overflow-wrap: anywhere;
 }

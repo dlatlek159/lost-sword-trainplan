@@ -222,6 +222,13 @@ export const characters = [
     id: 'Merlin',
     name: '멀린',
     element: 'holy',
+    // 합류 1·3·5·7: 자료의 1성·3성·5성·각성 전역 스탯.
+    globalMergeOptions: [
+      '치명타 저항 확률 증가 0.3%',
+      '치명타 저항 확률 증가 0.5%',
+      '치명타 저항 확률 증가 0.7%',
+      '치명타 저항 확률 증가 1%',
+    ],
     role: 'mage',
     stars: 5,
     image: 'images/character/Merlin.png',
@@ -246,6 +253,13 @@ export const characters = [
     id: 'Morgan Le Fay',
     name: '모건 르 페이',
     element: 'holy',
+    // 합류 1·3·5·7: 자료의 1성·3성·5성·각성 전역 스탯.
+    globalMergeOptions: [
+      '공격력 증가 3%',
+      '공격력 증가 5%',
+      '공격력 증가 7%',
+      '공격력 증가 10%',
+    ],
     role: 'mage',
     stars: 5,
     image: 'images/character/Morganlefay.png',
@@ -262,6 +276,13 @@ export const characters = [
     id: 'NEO Bedivere',
     name: '진 베디비어',
     element: 'holy',
+    // 합류 1·3·5·7: 자료의 1성·3성·5성·각성 전역 스탯.
+    globalMergeOptions: [
+      '치명타 확률 증가 0.3%',
+      '치명타 확률 증가 0.5%',
+      '치명타 확률 증가 0.7%',
+      '치명타 확률 증가 1%',
+    ],
     role: 'shooter',
     stars: 5,
     image: 'images/character/NeoBedivere.png',
@@ -294,6 +315,13 @@ export const characters = [
     id: 'Ran',
     name: '란',
     element: 'holy',
+    // 합류 1·3·5·7: 자료의 1성·3성·5성·각성 전역 스탯.
+    globalMergeOptions: [
+      '받는 치유 증가 0.3%',
+      '받는 치유 증가 0.5%',
+      '받는 치유 증가 0.7%',
+      '받는 치유 증가 1%',
+    ],
     role: 'knight',
     stars: 5,
     image: 'images/character/Ran.png',
@@ -318,6 +346,13 @@ export const characters = [
     id: 'Tiamet',
     name: '티아마트',
     element: 'holy',
+    // 합류 1·3·5·7: 자료의 1성·3성·5성·각성 전역 스탯.
+    globalMergeOptions: [
+      '치명타 피해 증가 3%',
+      '치명타 피해 증가 5%',
+      '치명타 피해 증가 7%',
+      '치명타 피해 증가 10%',
+    ],
     role: 'mage',
     stars: 5,
     image: 'images/character/Tiamat.png',
@@ -397,7 +432,14 @@ export const characters = [
   {
     id: 'Flame Kay',
     name: '염제 케이',
-    element: 'fire',
+    element: 'holy',
+    // 합류 1·3·5·7: 자료의 1성·3성·5성·각성 전역 스탯.
+    globalMergeOptions: [
+      '공격력 증폭 0.3%',
+      '공격력 증폭 0.5%',
+      '공격력 증폭 0.7%',
+      '공격력 증폭 1%',
+    ],
     role: 'knight',
     stars: 5,
     image: 'images/character/FlameKei.png',

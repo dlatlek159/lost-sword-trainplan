@@ -1,4 +1,5 @@
-import { characters } from "../data/characters.js?v=20261124-1";
+import { isTrainingComplete, subscribeTraining } from "./trainingState.js?v=20261127-4";
+import { characters } from "../data/characters.js?v=20261127-4";
 
 export const PRIORITY_STORAGE_KEY = "character-archive.priority.v1";
 const validIds = new Set(characters.map((character) => character.id));
@@ -14,7 +15,11 @@ function restore() {
     return [];
   }
 }
-let priorityIds = restore();
+// 같은 수련 상태 안에서는 사용자가 정한 상대 순서를 유지합니다.
+function completedLast(ids) {
+  return [...ids.filter((id) => !isTrainingComplete(id)), ...ids.filter(isTrainingComplete)];
+}
+let priorityIds = completedLast(restore());
 
 function save() {
   try {
@@ -26,6 +31,7 @@ function save() {
 save();
 
 function publish() {
+  priorityIds = completedLast(priorityIds);
   save();
   listeners.forEach((listener) => listener(getPriorityIds()));
 }
@@ -63,3 +69,6 @@ export function replacePriorityIds(ids) {
   priorityIds = sanitize(ids);
   publish();
 }
+
+// 수련 완료/취소 즉시 순서를 반영하고 자동 저장합니다.
+subscribeTraining(publish);

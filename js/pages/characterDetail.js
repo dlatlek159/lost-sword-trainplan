@@ -1,13 +1,15 @@
-import { characters } from '../data/characters.js?v=20261124-1';
-import { nodeData } from '../data/nodeData.js?v=20261124-1';
-import { filterGroups } from '../data/filterOptions.js?v=20261124-1';
-import { createCharacterPortrait } from '../components/characterPortrait.js?v=20261124-1';
-import { renderNodeTree } from '../components/nodeTree.js?v=20261124-1';
+import { renderMaterialList } from '../components/materialList.js?v=20261127-4';
+import { characters } from '../data/characters.js?v=20261127-4';
+import { nodeData } from '../data/nodeData.js?v=20261127-4';
+import { filterGroups } from '../data/filterOptions.js?v=20261127-4';
+import { createCharacterPortrait } from '../components/characterPortrait.js?v=20261127-4';
+import { renderNodeTree } from '../components/nodeTree.js?v=20261127-4';
 import {
   getActiveNodeIds,
   setActiveNodeIds,
   getTrainingSummary,
-} from '../state/trainingState.js?v=20261124-1';
+  getRemainingTrainingMaterials,
+} from '../state/trainingState.js?v=20261127-4';
 
 export function renderCharacterDetail(container, characterId) {
   const character = characters.find((item) => item.id === characterId);
@@ -23,6 +25,10 @@ export function renderCharacterDetail(container, characterId) {
       <aside class="profile" id="profile">
         <h2></h2>
         <div class="badges"></div>
+        <section class="info remaining-materials" aria-labelledby="remaining-materials-title">
+          <h3 id="remaining-materials-title">수련 완료까지</h3>
+          <p id="remaining-materials" aria-live="polite"></p>
+        </section>
         <div class="info" aria-live="polite">
           <h3 id="option-title"></h3>
           <p id="option-description"></p>
@@ -49,12 +55,18 @@ export function renderCharacterDetail(container, characterId) {
   );
   profile.querySelector('h2').textContent = character.name;
 
-  const element = filterGroups.find((group) => group.key === 'element')
+  const element = filterGroups
+    .find((group) => group.key === 'element')
     .options.find((option) => option.value === character.element);
-  const role = filterGroups.find((group) => group.key === 'role')
+  const role = filterGroups
+    .find((group) => group.key === 'role')
     .options.find((option) => option.value === character.role);
   const badges = [
-    { image: element.image, label: `${element.label} 속성`, text: element.label },
+    {
+      image: element.image,
+      label: `${element.label} 속성`,
+      text: element.label,
+    },
     { image: role.image, label: role.label, text: role.label },
     { text: `★ ${character.stars}성` },
   ];
@@ -82,9 +94,21 @@ export function renderCharacterDetail(container, characterId) {
     text: profile.querySelector('#option-description'),
   };
 
+  function updateRemainingMaterials() {
+    const materials = getRemainingTrainingMaterials(characterId);
+    const target = profile.querySelector('#remaining-materials');
+    renderMaterialList(target, materials, '재화 : ');
+    if (!materials.length)
+      target.append(document.createTextNode('없음 (수련 완료)'));
+  }
+  updateRemainingMaterials();
+
   renderNodeTree(container.querySelector('#tree'), treeData, {
     initialActiveNodeIds: getActiveNodeIds(characterId),
-    onStateChange: (ids) => setActiveNodeIds(characterId, ids),
+    onStateChange: (ids) => {
+      setActiveNodeIds(characterId, ids);
+      updateRemainingMaterials();
+    },
     getSummary: () => getTrainingSummary(characterId),
     startContent: createCharacterPortrait(
       character,
@@ -99,19 +123,7 @@ export function renderCharacterDetail(container, characterId) {
       const isPortrait = node.id === treeData.initialNodeId;
       description.kind.hidden = isPortrait;
       description.title.hidden = isPortrait;
-      description.kind.replaceChildren(document.createTextNode('재료 : '));
-      for (const material of node.materials ?? []) {
-        const item = document.createElement('span');
-        item.className = 'node-material';
-        item.title = material.name;
-        const icon = document.createElement('img');
-        icon.src = material.image;
-        icon.alt = material.name;
-        icon.width = 24;
-        icon.height = 24;
-        item.append(icon, document.createTextNode(` × ${material.count}`));
-        description.kind.append(item);
-      }
+      renderMaterialList(description.kind, node.materials ?? [], '재화 : ');
       description.title.textContent = node.infoTitle ?? node.name;
       description.text.textContent = node.description;
     },

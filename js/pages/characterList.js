@@ -1,9 +1,10 @@
-import { characters } from "../data/characters.js?v=20261124-1";
-import { createCharacterPortrait } from "../components/characterPortrait.js?v=20261124-1";
-import { filterGroups } from "../data/filterOptions.js?v=20261124-1";
-import { renderCharacterFilters } from "../components/characterFilters.js?v=20261124-1";
-import { addPriority, removePriority, getPriorityIds, subscribePriority } from "../state/priorityState.js?v=20261124-1";
-import { bindPriorityDragSource } from "../components/priorityPanel.js?v=20261124-1";
+import { getTrainingProgressLabel, subscribeTraining } from "../state/trainingState.js?v=20261127-4";
+import { characters } from "../data/characters.js?v=20261127-4";
+import { createCharacterPortrait } from "../components/characterPortrait.js?v=20261127-4";
+import { filterGroups } from "../data/filterOptions.js?v=20261127-4";
+import { renderCharacterFilters } from "../components/characterFilters.js?v=20261127-4";
+import { addPriority, removePriority, getPriorityIds, subscribePriority } from "../state/priorityState.js?v=20261127-4";
+import { bindPriorityDragSource } from "../components/priorityPanel.js?v=20261127-4";
 
 // 상세 화면을 방문했다 돌아와도 선택한 필터를 유지합니다.
 const selectedFilters = { role: new Set(), element: new Set() };
@@ -28,6 +29,11 @@ function syncPriorityButtons() {
   });
 }
 subscribePriority(syncPriorityButtons);
+subscribeTraining(() => {
+  document.querySelectorAll("[data-training-progress]").forEach((label) => {
+    label.textContent = getTrainingProgressLabel(label.dataset.trainingProgress);
+  });
+});
 
 export function renderCharacterList(container) {
   renderCharacterFilters(
@@ -58,7 +64,9 @@ function renderCards(container) {
     const name = document.createElement("span");
     name.textContent = character.name;
     const action = document.createElement("span");
-    action.textContent = "보기";
+    action.className = "character-training-progress";
+    action.dataset.trainingProgress = character.id;
+    action.textContent = getTrainingProgressLabel(character.id);
     caption.append(name, action);
 
     card.append(createCharacterPortrait(character, characters.indexOf(character)), caption);
