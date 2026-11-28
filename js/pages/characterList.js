@@ -1,18 +1,13 @@
-import { getTrainingProgressLabel, subscribeTraining } from "../state/trainingState.js?v=20261127-4";
-import { characters } from "../data/characters.js?v=20261127-4";
-import { createCharacterPortrait } from "../components/characterPortrait.js?v=20261127-4";
-import { filterGroups } from "../data/filterOptions.js?v=20261127-4";
-import { renderCharacterFilters } from "../components/characterFilters.js?v=20261127-4";
-import { addPriority, removePriority, getPriorityIds, subscribePriority } from "../state/priorityState.js?v=20261127-4";
-import { bindPriorityDragSource } from "../components/priorityPanel.js?v=20261127-4";
+import { createTrainingProgress } from "../components/trainingProgress.js?v=20261128-7";
+import { characters } from "../data/characters.js?v=20261128-7";
+import { createCharacterPortrait } from "../components/characterPortrait.js?v=20261128-7";
+import { filterGroups } from "../data/filterOptions.js?v=20261128-7";
+import { renderCharacterFilters } from "../components/characterFilters.js?v=20261128-7";
+import { addPriority, removePriority, getPriorityIds, subscribePriority } from "../state/priorityState.js?v=20261128-7";
+import { bindPriorityDragSource } from "../components/priorityPanel.js?v=20261128-10";
 
 // 상세 화면을 방문했다 돌아와도 선택한 필터를 유지합니다.
 const selectedFilters = { role: new Set(), element: new Set() };
-
-function updatePriorityIcon(button) {
-  const added = button.classList.contains("is-registered");
-  button.textContent = added ? (button.matches(":hover, :focus-visible") ? "×" : "✓") : "+";
-}
 
 function syncPriorityButtons() {
   const ids = new Set(getPriorityIds());
@@ -20,7 +15,6 @@ function syncPriorityButtons() {
     const added = ids.has(button.dataset.addPriority);
     button.classList.toggle("is-registered", added);
     button.setAttribute("aria-pressed", String(added));
-    updatePriorityIcon(button);
     button.setAttribute(
       "aria-label",
       `${button.dataset.characterName} ${added ? "우선순위에서 제거" : "우선순위에 추가"}`,
@@ -29,11 +23,7 @@ function syncPriorityButtons() {
   });
 }
 subscribePriority(syncPriorityButtons);
-subscribeTraining(() => {
-  document.querySelectorAll("[data-training-progress]").forEach((label) => {
-    label.textContent = getTrainingProgressLabel(label.dataset.trainingProgress);
-  });
-});
+
 
 export function renderCharacterList(container) {
   renderCharacterFilters(
@@ -61,29 +51,27 @@ function renderCards(container) {
 
     const caption = document.createElement("div");
     caption.className = "character-name";
-    const name = document.createElement("span");
+    const name = document.createElement("a");
+    name.className = "character-name-link";
+    name.href = card.href;
+    name.title = character.name;
+    bindPriorityDragSource(name, character.id);
     name.textContent = character.name;
-    const action = document.createElement("span");
-    action.className = "character-training-progress";
-    action.dataset.trainingProgress = character.id;
-    action.textContent = getTrainingProgressLabel(character.id);
-    caption.append(name, action);
+    caption.append(name, createTrainingProgress(character));
 
-    card.append(createCharacterPortrait(character, characters.indexOf(character)), caption);
+    card.append(createCharacterPortrait(character, characters.indexOf(character)));
     bindPriorityDragSource(card, character.id);
     const add = document.createElement("button");
     add.type = "button";
     add.className = "priority-add";
+    add.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus preview-icon" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M12 5v14"/></svg>`;
     add.dataset.addPriority = character.id;
     add.dataset.characterName = character.name;
     add.addEventListener("click", () => {
       if (getPriorityIds().includes(character.id)) removePriority(character.id);
       else addPriority(character.id);
     });
-    for (const event of ["mouseenter", "mouseleave", "focus", "blur"]) {
-      add.addEventListener(event, () => updatePriorityIcon(add));
-    }
-    wrapper.append(card, add);
+    wrapper.append(card, caption, add);
     return wrapper;
   });
 

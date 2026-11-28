@@ -1,13 +1,14 @@
-import { characters } from "../data/characters.js?v=20261127-4";
-import { createCharacterPortrait } from "./characterPortrait.js?v=20261127-4";
+import { createTrainingProgress } from "./trainingProgress.js?v=20261128-7";
+import { characters } from "../data/characters.js?v=20261128-7";
+import { createCharacterPortrait } from "./characterPortrait.js?v=20261128-7";
 import {
   getPriorityIds,
   addPriority,
   removePriority,
   movePriority,
   subscribePriority,
-} from "../state/priorityState.js?v=20261127-4";
-import { isTrainingComplete, subscribeTraining } from "../state/trainingState.js?v=20261127-4";
+} from "../state/priorityState.js?v=20261128-7";
+import { isTrainingComplete, subscribeTraining } from "../state/trainingState.js?v=20261128-7";
 
 const DRAG_TYPE = "application/x-character-priority";
 const byId = new Map(characters.map((character) => [character.id, character]));
@@ -63,6 +64,33 @@ export function initPriorityPanel({ workspace, host, toggle }) {
   const empty = host.querySelector(".priority-empty");
   const dropzone = host.querySelector(".priority-dropzone");
 
+  // 상세는 가로 배치에서 프로필·트리 상단, 세로 배치에서 프로필 상단에 맞춥니다.
+  const main = workspace.querySelector('main');
+  const panel = host.querySelector('.priority-panel');
+  let alignmentFrame = 0;
+  function alignPanel() {
+    alignmentFrame = 0;
+    if (!opened || !pageVisible || window.innerWidth <= 700) return;
+    const anchor = main.querySelector('#home:not([hidden]) #grid, #detail:not([hidden]) .detail-layout');
+    if (!anchor) return;
+    const panelMargin = parseFloat(getComputedStyle(panel).marginTop) || 0;
+    const offset = Math.max(0,
+      anchor.getBoundingClientRect().top - workspace.getBoundingClientRect().top - panelMargin,
+    );
+    const value = `${offset}px`;
+    if (host.style.getPropertyValue('--priority-start-offset') !== value) {
+      host.style.setProperty('--priority-start-offset', value);
+    }
+  }
+  function scheduleAlignment() {
+    if (!alignmentFrame) alignmentFrame = requestAnimationFrame(alignPanel);
+  }
+  const layoutObserver = new ResizeObserver(scheduleAlignment);
+  layoutObserver.observe(main);
+  const contentObserver = new MutationObserver(scheduleAlignment);
+  contentObserver.observe(main, { childList: true, subtree: true });
+  window.addEventListener('resize', scheduleAlignment);
+
   function setOpen(value) {
     opened = value;
     const visible = opened && pageVisible;
@@ -71,6 +99,7 @@ export function initPriorityPanel({ workspace, host, toggle }) {
     host.setAttribute("aria-hidden", String(!visible));
     toggle.setAttribute("aria-expanded", String(visible));
     if (!visible) setDragging(false);
+    scheduleAlignment();
   }
   function setDragging(value) {
     host.classList.toggle("is-dragging", value);
@@ -121,14 +150,11 @@ export function initPriorityPanel({ workspace, host, toggle }) {
       const name = document.createElement("span");
       name.className = "priority-name";
       name.textContent = character.name;
-      const badge = document.createElement("span");
-      badge.className = "priority-complete";
-      badge.textContent = complete ? "✓ 수련 완료" : "수련 미완료";
-      info.append(name, badge);
+      info.append(name, createTrainingProgress(character));
       const actions = document.createElement("div");
       actions.className = "priority-actions";
       actions.append(
-        actionButton("remove", `${character.name} 우선순위에서 삭제`, "×"),
+        actionButton("remove", `우선순위에서 ${character.name} 삭제`, "×"),
       );
       item.append(handle, rank, portrait, info, actions);
       return item;
@@ -229,6 +255,10 @@ export function initPriorityPanel({ workspace, host, toggle }) {
       setOpen(opened);
     },
     destroy() {
+      layoutObserver.disconnect();
+      contentObserver.disconnect();
+      window.removeEventListener("resize", scheduleAlignment);
+      cancelAnimationFrame(alignmentFrame);
       unsubscribePriority();
       unsubscribeTraining();
     },

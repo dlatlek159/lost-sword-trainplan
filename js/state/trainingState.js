@@ -1,4 +1,4 @@
-import { nodeData } from "../data/nodeData.js?v=20261127-4";
+import { nodeData } from "../data/nodeData.js?v=20261128-7";
 
 export const TRAINING_STORAGE_KEY = "character-archive.training.v1";
 
@@ -149,4 +149,58 @@ export function getRemainingTrainingMaterials(characterId) {
   const rank = (id) => order.includes(id) ? order.indexOf(id) : order.length;
   return [...totals.values()].filter((material) => material.count > 0)
     .sort((a, b) => rank(a.id) - rank(b.id));
+}
+
+// 각 별은 해당 ★ 성급의 소노드 구간 끝에서 완성됩니다.
+// 1성은 명함 + 합류 1 + ★1성(19개), 2~5성은 앞 합류 + 해당 소노드(각 10개).
+// 각성 수련은 합류 6 + 각성 소노드(10개), 전역 스탯은 합류 7(1개). 시작 초상화는 제외합니다.
+export function getTrainingProgress(characterId) {
+  const tree = nodeData[characterId];
+  const active = getActiveNodeIds(characterId);
+  const stages = Array.from({ length: 7 }, (_, index) => {
+    const nodes = tree?.nodes.filter((node) => {
+      if (index === 0) return node.stage === 0 || node.mergeNumber === 1 || node.stage === 1;
+      if (index < 5) return node.mergeNumber === index + 1 || node.stage === index + 1;
+      if (index === 5) return node.mergeNumber === 6 || node.stage === 6;
+      return node.mergeNumber === 7;
+    }) ?? [];
+    const count = nodes.filter((node) => active.has(node.id)).length;
+    return {
+      label: index < 5 ? `${index + 1}성 수련` : index === 5 ? '각성 수련' : '각성 전역 스탯',
+      active: count,
+      total: nodes.length,
+      ratio: nodes.length ? count / nodes.length : 0,
+      complete: nodes.length > 0 && count === nodes.length,
+    };
+  });
+  // 툴팁에서는 명함 9개를 1성에서 분리해 중복 집계 없이 표시합니다.
+  const baseNodes = tree?.nodes.filter((node) => node.stage === 0) ?? [];
+  const baseCount = baseNodes.filter((node) => active.has(node.id)).length;
+  const base = {
+    label: '명함', active: baseCount, total: baseNodes.length,
+    complete: baseNodes.length > 0 && baseCount === baseNodes.length,
+  };
+  const firstCount = stages[0].active - baseCount;
+  const firstTotal = stages[0].total - baseNodes.length;
+  const details = [base, {
+    ...stages[0], active: firstCount, total: firstTotal,
+    ratio: firstTotal ? firstCount / firstTotal : 0,
+    complete: firstTotal > 0 && firstCount === firstTotal,
+  }, ...stages.slice(1)];
+  const normalComplete = stages.slice(0, 5).every((stage) => stage.complete);
+  const awakeningTotal = stages.slice(5).reduce((sum, stage) => sum + stage.total, 0);
+  const awakeningActive = stages.slice(5).reduce((sum, stage) => sum + stage.active, 0);
+  const awakeningRatio = normalComplete && awakeningTotal ? awakeningActive / awakeningTotal : 0;
+  return {
+    stages,
+    details,
+    active: stages.reduce((sum, stage) => sum + stage.active, 0),
+    total: stages.reduce((sum, stage) => sum + stage.total, 0),
+    awakeningRatio,
+    complete: isTrainingComplete(characterId),
+    stars: stages.slice(0, 5).map((stage, index) => ({
+      normal: stage.ratio,
+      awakening: Math.max(0, Math.min(1, awakeningRatio * 5 - index)),
+    })),
+  };
 }

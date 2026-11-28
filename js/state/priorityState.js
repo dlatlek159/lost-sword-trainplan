@@ -1,5 +1,5 @@
-import { isTrainingComplete, subscribeTraining } from "./trainingState.js?v=20261127-4";
-import { characters } from "../data/characters.js?v=20261127-4";
+import { isTrainingComplete, subscribeTraining } from "./trainingState.js?v=20261128-7";
+import { characters } from "../data/characters.js?v=20261128-7";
 
 export const PRIORITY_STORAGE_KEY = "character-archive.priority.v1";
 const validIds = new Set(characters.map((character) => character.id));

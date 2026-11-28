@@ -1,15 +1,16 @@
-import { renderMaterialList } from '../components/materialList.js?v=20261127-4';
-import { characters } from '../data/characters.js?v=20261127-4';
-import { nodeData } from '../data/nodeData.js?v=20261127-4';
-import { filterGroups } from '../data/filterOptions.js?v=20261127-4';
-import { createCharacterPortrait } from '../components/characterPortrait.js?v=20261127-4';
-import { renderNodeTree } from '../components/nodeTree.js?v=20261127-4';
+import { createTrainingProgress } from '../components/trainingProgress.js?v=20261128-7';
+import { renderMaterialList } from '../components/materialList.js?v=20261128-7';
+import { characters } from '../data/characters.js?v=20261128-7';
+import { nodeData } from '../data/nodeData.js?v=20261128-7';
+import { filterGroups } from '../data/filterOptions.js?v=20261128-7';
+import { createCharacterPortrait } from '../components/characterPortrait.js?v=20261128-7';
+import { renderNodeTree } from '../components/nodeTree.js?v=20261128-7';
 import {
   getActiveNodeIds,
   setActiveNodeIds,
   getTrainingSummary,
   getRemainingTrainingMaterials,
-} from '../state/trainingState.js?v=20261127-4';
+} from '../state/trainingState.js?v=20261128-7';
 
 export function renderCharacterDetail(container, characterId) {
   const character = characters.find((item) => item.id === characterId);
@@ -87,6 +88,11 @@ export function renderCharacterDetail(container, characterId) {
       return badge;
     }),
   );
+
+  const trainingBadge = document.createElement('span');
+  trainingBadge.className = 'profile-training';
+  trainingBadge.append(document.createTextNode('수련 '), createTrainingProgress(character));
+  profile.querySelector('.badges').append(trainingBadge);
 
   const description = {
     kind: profile.querySelector('#option-kind'),

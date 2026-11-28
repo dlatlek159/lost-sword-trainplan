@@ -267,7 +267,7 @@ export const characters = [
   {
     id: 'Morgause',
     name: '모르가즈',
-    element: 'chaos',
+    element: 'fire',
     role: 'mage',
     stars: 5,
     image: 'images/character/Morgause.png',
