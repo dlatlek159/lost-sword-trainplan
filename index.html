@@ -10,7 +10,8 @@
     />
     <link
       rel="icon"
-      type="image/png" href="./images/resources/icon_size.png?v=20261201-2"
+      type="image/png"
+      href="./images/resources/icon_size.webp?v=20261201-2"
     />
     <link rel="stylesheet" href="./css/style.css?v=20261202-3" />
   </head>
@@ -18,18 +19,76 @@
     <header class="top">
       <div class="top-inner">
         <a class="brand" href="#" aria-label="캐릭터 도감 메인"
-          ><img class="brand-mark" src="./images/resources/icon_size.png?v=20261201-2" width="29" height="29" alt="" />캐릭터 도감</a
+          ><img
+            class="brand-mark"
+            src="./images/resources/icon_size.webp?v=20261201-2"
+            width="29"
+            height="29"
+            alt=""
+          />캐릭터 도감</a
         >
         <div class="header-actions">
           <span class="top-label">CHARACTER ARCHIVE</span>
           <div id="backup-controls" class="backup-controls">
-            <button type="button" id="backup-save" class="backup-button" title="JSON 파일로 저장" aria-label="수련 상태와 우선순위 저장">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></svg>
+            <button
+              type="button"
+              id="backup-save"
+              class="backup-button"
+              title="JSON 파일로 저장"
+              aria-label="수련 상태와 우선순위 저장"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"
+                />
+                <path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" />
+                <path d="M7 3v4a1 1 0 0 0 1 1h7" />
+              </svg>
             </button>
-            <button type="button" id="backup-load" class="backup-button" title="JSON 파일 불러오기" aria-label="수련 상태와 우선순위 불러오기">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-1"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M2 15h10"/><path d="m9 18 3-3-3-3"/></svg>
+            <button
+              type="button"
+              id="backup-load"
+              class="backup-button"
+              title="JSON 파일 불러오기"
+              aria-label="수련 상태와 우선순위 불러오기"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M4 11V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-1"
+                />
+                <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+                <path d="M2 15h10" />
+                <path d="m9 18 3-3-3-3" />
+              </svg>
             </button>
-            <input type="file" id="backup-file" accept=".json,application/json" hidden />
+            <input
+              type="file"
+              id="backup-file"
+              accept=".json,application/json"
+              hidden
+            />
           </div>
           <button
             type="button"
@@ -42,7 +101,12 @@
         </div>
       </div>
     </header>
-    <p id="backup-status" class="backup-status" role="status" aria-live="polite"></p>
+    <p
+      id="backup-status"
+      class="backup-status"
+      role="status"
+      aria-live="polite"
+    ></p>
     <div id="workspace" class="workspace">
       <main>
         <section id="home">
@@ -52,18 +116,35 @@
               <h1 tabindex="-1">캐릭터 목록</h1>
               <p>캐릭터를 선택해 옵션 트리를 확인하세요.</p>
             </div>
-            <span class="count" id="count" role="status" aria-live="polite"></span>
+            <span
+              class="count"
+              id="count"
+              role="status"
+              aria-live="polite"
+            ></span>
           </div>
-          <div id="character-filters" class="character-filters" aria-label="캐릭터 필터"></div>
+          <div
+            id="character-filters"
+            class="character-filters"
+            aria-label="캐릭터 필터"
+          ></div>
           <div class="grid" id="grid"></div>
-          <p id="filter-empty" class="filter-empty" hidden>선택한 조건에 맞는 캐릭터가 없습니다.</p>
+          <p id="filter-empty" class="filter-empty" hidden>
+            선택한 조건에 맞는 캐릭터가 없습니다.
+          </p>
           <footer class="footer">
-            <span>캐릭터를 선택해 수련 정보를 확인하세요.</span><span>CHARACTER ARCHIVE · PROTOTYPE</span>
+            <span>캐릭터를 선택해 수련 정보를 확인하세요.</span
+            ><span>CHARACTER ARCHIVE · PROTOTYPE</span>
           </footer>
         </section>
         <section id="detail" hidden></section>
       </main>
-      <aside id="priority-panel" class="priority-shell" aria-hidden="true" inert></aside>
+      <aside
+        id="priority-panel"
+        class="priority-shell"
+        aria-hidden="true"
+        inert
+      ></aside>
     </div>
     <script type="module" src="./js/main.js?v=20261202-1"></script>
   </body>

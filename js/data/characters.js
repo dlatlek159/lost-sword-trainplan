@@ -10,7 +10,7 @@ export const characters = [
     element: 'electric',
     role: 'shooter',
     stars: 5,
-    image: 'images/character/Crassa.png',
+    image: 'images/character/Crassa.webp',
   },
   {
     id: 'Anessa',
@@ -19,7 +19,7 @@ export const characters = [
     element: 'water',
     role: 'knight',
     stars: 5,
-    image: 'images/character/Anessa.png',
+    image: 'images/character/Anessa.webp',
   },
   {
     id: 'Belsey',
@@ -28,7 +28,7 @@ export const characters = [
     element: 'fire',
     role: 'knight',
     stars: 5,
-    image: 'images/character/Belsey.png',
+    image: 'images/character/Belsey.webp',
   },
   {
     id: 'Katrin',
@@ -37,7 +37,7 @@ export const characters = [
     element: 'water',
     role: 'mage',
     stars: 5,
-    image: 'images/character/Katrin.png',
+    image: 'images/character/Katrin.webp',
   },
   {
     id: 'Circe',
@@ -46,7 +46,7 @@ export const characters = [
     element: 'chaos',
     role: 'mage',
     stars: 5,
-    image: 'images/character/Circe.png',
+    image: 'images/character/Circe.webp',
   },
   {
     id: 'Claire',
@@ -55,7 +55,7 @@ export const characters = [
     element: 'light',
     role: 'knight',
     stars: 5,
-    image: 'images/character/Claire.png',
+    image: 'images/character/Claire.webp',
   },
   {
     id: 'Cristina',
@@ -64,7 +64,7 @@ export const characters = [
     element: 'fire',
     role: 'mage',
     stars: 5,
-    image: 'images/character/Cristina.png',
+    image: 'images/character/Cristina.webp',
   },
   {
     id: 'Dian Cecht',
@@ -73,7 +73,7 @@ export const characters = [
     element: 'light',
     role: 'healer',
     stars: 5,
-    image: 'images/character/DianCecht.png',
+    image: 'images/character/DianCecht.webp',
   },
   {
     id: 'Elizabeth',
@@ -82,7 +82,7 @@ export const characters = [
     element: 'fire',
     role: 'knight',
     stars: 5,
-    image: 'images/character/Elizabeth.png',
+    image: 'images/character/Elizabeth.webp',
   },
   {
     id: 'Enya',
@@ -91,7 +91,7 @@ export const characters = [
     element: 'fire',
     role: 'shooter',
     stars: 5,
-    image: 'images/character/Enya.png',
+    image: 'images/character/Enya.webp',
   },
   {
     id: 'Erin',
@@ -100,7 +100,7 @@ export const characters = [
     element: 'light',
     role: 'mage',
     stars: 5,
-    image: 'images/character/Erin.png',
+    image: 'images/character/Erin.webp',
   },
   {
     id: 'Estheria',
@@ -109,7 +109,7 @@ export const characters = [
     element: 'chaos',
     role: 'mage',
     stars: 5,
-    image: 'images/character/Estheria.png',
+    image: 'images/character/Estheria.webp',
   },
   {
     id: 'Eva',
@@ -118,7 +118,7 @@ export const characters = [
     element: 'electric',
     role: 'mage',
     stars: 5,
-    image: 'images/character/Eva.png',
+    image: 'images/character/Eva.webp',
   },
   {
     id: 'Galahad',
@@ -127,7 +127,7 @@ export const characters = [
     element: 'light',
     role: 'knight',
     stars: 5,
-    image: 'images/character/Galahad.png',
+    image: 'images/character/Galahad.webp',
   },
   {
     id: 'Gawain',
@@ -136,7 +136,7 @@ export const characters = [
     element: 'grass',
     role: 'knight',
     stars: 5,
-    image: 'images/character/Gawain.png',
+    image: 'images/character/Gawain.webp',
   },
   {
     id: 'Guinevere',
@@ -145,7 +145,7 @@ export const characters = [
     element: 'water',
     role: 'healer',
     stars: 5,
-    image: 'images/character/Guinevere.png',
+    image: 'images/character/Guinevere.webp',
   },
   {
     id: 'Isabel',
@@ -154,7 +154,7 @@ export const characters = [
     element: 'water',
     role: 'shooter',
     stars: 5,
-    image: 'images/character/Isabel.png',
+    image: 'images/character/Isabel.webp',
   },
   {
     id: 'Isolde',
@@ -163,7 +163,7 @@ export const characters = [
     element: 'grass',
     role: 'healer',
     stars: 5,
-    image: 'images/character/Isolde.png',
+    image: 'images/character/Isolde.webp',
   },
   {
     id: 'Joan of Arc',
@@ -172,7 +172,7 @@ export const characters = [
     element: 'electric',
     role: 'shooter',
     stars: 5,
-    image: 'images/character/JoanOfArc.png',
+    image: 'images/character/JoanOfArc.webp',
   },
   {
     id: 'Kay',
@@ -181,7 +181,7 @@ export const characters = [
     element: 'fire',
     role: 'knight',
     stars: 5,
-    image: 'images/character/Kay.png',
+    image: 'images/character/Kay.webp',
   },
   {
     id: 'Lancelot',
@@ -190,7 +190,7 @@ export const characters = [
     element: 'light',
     role: 'knight',
     stars: 5,
-    image: 'images/character/Lancelot.png',
+    image: 'images/character/Lancelot.webp',
   },
   {
     id: 'Lilith',
@@ -199,7 +199,7 @@ export const characters = [
     element: 'chaos',
     role: 'knight',
     stars: 5,
-    image: 'images/character/Lilith.png',
+    image: 'images/character/Lilith.webp',
   },
   {
     id: 'Lisa',
@@ -208,7 +208,7 @@ export const characters = [
     element: 'chaos',
     role: 'shooter',
     stars: 5,
-    image: 'images/character/Lisa.png',
+    image: 'images/character/Lisa.webp',
   },
   {
     id: 'Lohengrin',
@@ -217,7 +217,7 @@ export const characters = [
     element: 'chaos',
     role: 'knight',
     stars: 5,
-    image: 'images/character/Lohengrin.png',
+    image: 'images/character/Lohengrin.webp',
   },
   {
     id: 'Lua',
@@ -226,7 +226,7 @@ export const characters = [
     element: 'electric',
     role: 'knight',
     stars: 5,
-    image: 'images/character/Lua.png',
+    image: 'images/character/Lua.webp',
   },
   {
     id: 'Lucy',
@@ -235,7 +235,7 @@ export const characters = [
     element: 'chaos',
     role: 'knight',
     stars: 5,
-    image: 'images/character/Lucy.png',
+    image: 'images/character/Lucy.webp',
   },
   {
     id: 'Lueira',
@@ -244,7 +244,7 @@ export const characters = [
     element: 'water',
     role: 'healer',
     stars: 5,
-    image: 'images/character/Lueira.png',
+    image: 'images/character/Lueira.webp',
   },
   {
     id: 'Merlin',
@@ -260,7 +260,7 @@ export const characters = [
     ],
     role: 'mage',
     stars: 5,
-    image: 'images/character/Merlin.png',
+    image: 'images/character/Merlin.webp',
   },
   {
     id: 'Mia',
@@ -269,7 +269,7 @@ export const characters = [
     element: 'electric',
     role: 'knight',
     stars: 5,
-    image: 'images/character/Mia.png',
+    image: 'images/character/Mia.webp',
   },
   {
     id: 'Morgana',
@@ -278,7 +278,7 @@ export const characters = [
     element: 'chaos',
     role: 'mage',
     stars: 5,
-    image: 'images/character/Morgana.png',
+    image: 'images/character/Morgana.webp',
   },
   {
     id: 'Morgan Le Fay',
@@ -294,7 +294,7 @@ export const characters = [
     ],
     role: 'mage',
     stars: 5,
-    image: 'images/character/Morganlefay.png',
+    image: 'images/character/Morganlefay.webp',
   },
   {
     id: 'Morgause',
@@ -303,7 +303,7 @@ export const characters = [
     element: 'fire',
     role: 'mage',
     stars: 5,
-    image: 'images/character/Morgause.png',
+    image: 'images/character/Morgause.webp',
   },
   {
     id: 'Bedivere_Neo',
@@ -319,7 +319,7 @@ export const characters = [
     ],
     role: 'shooter',
     stars: 5,
-    image: 'images/character/Bedivere_Neo.png',
+    image: 'images/character/Bedivere_Neo.webp',
   },
   {
     id: 'Nesha',
@@ -328,7 +328,7 @@ export const characters = [
     element: 'light',
     role: 'shooter',
     stars: 5,
-    image: 'images/character/Nesha.png',
+    image: 'images/character/Nesha.webp',
   },
   {
     id: 'palamedes',
@@ -337,7 +337,7 @@ export const characters = [
     element: 'grass',
     role: 'knight',
     stars: 5,
-    image: 'images/character/Palamedes.png',
+    image: 'images/character/Palamedes.webp',
   },
   {
     id: 'Percival',
@@ -346,7 +346,7 @@ export const characters = [
     element: 'water',
     role: 'knight',
     stars: 5,
-    image: 'images/character/Percival.png',
+    image: 'images/character/Percival.webp',
   },
   {
     id: 'Ran',
@@ -362,7 +362,7 @@ export const characters = [
     ],
     role: 'knight',
     stars: 5,
-    image: 'images/character/Ran.png',
+    image: 'images/character/Ran.webp',
   },
   {
     id: 'Ria',
@@ -371,7 +371,7 @@ export const characters = [
     element: 'fire',
     role: 'healer',
     stars: 5,
-    image: 'images/character/Ria.png',
+    image: 'images/character/Ria.webp',
   },
   {
     id: 'Merry_Summer',
@@ -380,7 +380,7 @@ export const characters = [
     element: 'water',
     role: 'mage',
     stars: 5,
-    image: 'images/character/Merry_Summer.png',
+    image: 'images/character/Merry_Summer.webp',
   },
   {
     id: 'Tiamet',
@@ -396,7 +396,7 @@ export const characters = [
     ],
     role: 'mage',
     stars: 5,
-    image: 'images/character/Tiamat.png',
+    image: 'images/character/Tiamat.webp',
   },
   {
     id: 'Tristan',
@@ -405,7 +405,7 @@ export const characters = [
     element: 'grass',
     role: 'shooter',
     stars: 5,
-    image: 'images/character/Tristan.png',
+    image: 'images/character/Tristan.webp',
   },
   {
     id: 'Vivian',
@@ -414,7 +414,7 @@ export const characters = [
     element: 'grass',
     role: 'mage',
     stars: 5,
-    image: 'images/character/Vivien.png',
+    image: 'images/character/Vivien.webp',
   },
   {
     id: 'Karishara',
@@ -423,7 +423,7 @@ export const characters = [
     element: 'fire',
     role: 'mage',
     stars: 5,
-    image: 'images/character/Karishara.png',
+    image: 'images/character/Karishara.webp',
   },
   {
     id: 'Rita_Maid',
@@ -432,7 +432,7 @@ export const characters = [
     element: 'fire',
     role: 'healer',
     stars: 5,
-    image: 'images/character/Rita_Maid.png',
+    image: 'images/character/Rita_Maid.webp',
   },
   {
     id: 'Agravaine',
@@ -441,7 +441,7 @@ export const characters = [
     element: 'chaos',
     role: 'shooter',
     stars: 5,
-    image: 'images/character/Agravaine.png',
+    image: 'images/character/Agravaine.webp',
   },
   {
     id: 'Lumi',
@@ -450,7 +450,7 @@ export const characters = [
     element: 'electric',
     role: 'knight',
     stars: 5,
-    image: 'images/character/Lumi.png',
+    image: 'images/character/Lumi.webp',
   },
   {
     id: 'Clarisse',
@@ -459,7 +459,7 @@ export const characters = [
     element: 'fire',
     role: 'knight',
     stars: 5,
-    image: 'images/character/Clarisse.png',
+    image: 'images/character/Clarisse.webp',
   },
   {
     id: 'Nia',
@@ -468,7 +468,7 @@ export const characters = [
     element: 'light',
     role: 'knight',
     stars: 5,
-    image: 'images/character/Nia.png',
+    image: 'images/character/Nia.webp',
   },
   {
     id: 'Caira',
@@ -477,7 +477,7 @@ export const characters = [
     element: 'fire',
     role: 'knight',
     stars: 5,
-    image: 'images/character/Caira.png',
+    image: 'images/character/Caira.webp',
   },
   {
     id: 'Kay_Flame',
@@ -493,7 +493,7 @@ export const characters = [
     ],
     role: 'knight',
     stars: 5,
-    image: 'images/character/Kay_Flame.png',
+    image: 'images/character/Kay_Flame.webp',
   },
   {
     id: 'Lilia',
@@ -502,7 +502,7 @@ export const characters = [
     element: 'chaos',
     role: 'healer',
     stars: 5,
-    image: 'images/character/Lilia.png',
+    image: 'images/character/Lilia.webp',
   },
   {
     id: 'Baylin',
@@ -511,7 +511,7 @@ export const characters = [
     element: 'grass',
     role: 'knight',
     stars: 4,
-    image: 'images/character/Balin.png',
+    image: 'images/character/Balin.webp',
   },
   {
     id: 'Bedivere',
@@ -520,7 +520,7 @@ export const characters = [
     element: 'grass',
     role: 'shooter',
     stars: 4,
-    image: 'images/character/Bedivere.png',
+    image: 'images/character/Bedivere.webp',
   },
   {
     id: 'Esmeralda',
@@ -529,7 +529,7 @@ export const characters = [
     element: 'light',
     role: 'healer',
     stars: 4,
-    image: 'images/character/Esmeralda.png',
+    image: 'images/character/Esmeralda.webp',
   },
   {
     id: 'Ethan',
@@ -538,7 +538,7 @@ export const characters = [
     element: 'water',
     role: 'knight',
     stars: 4,
-    image: 'images/character/Ethan.png',
+    image: 'images/character/Ethan.webp',
   },
   {
     id: 'Gaheris',
@@ -547,7 +547,7 @@ export const characters = [
     element: 'fire',
     role: 'knight',
     stars: 4,
-    image: 'images/character/Gaheris.png',
+    image: 'images/character/Gaheris.webp',
   },
   {
     id: 'Rowena',
@@ -556,7 +556,7 @@ export const characters = [
     element: 'chaos',
     role: 'mage',
     stars: 4,
-    image: 'images/character/Rowena.png',
+    image: 'images/character/Rowena.webp',
   },
   {
     id: 'Merry',
@@ -565,7 +565,7 @@ export const characters = [
     element: 'grass',
     role: 'mage',
     stars: 4,
-    image: 'images/character/Merry.png',
+    image: 'images/character/Merry.webp',
   },
   {
     id: 'Nymue',
@@ -574,7 +574,7 @@ export const characters = [
     element: 'water',
     role: 'mage',
     stars: 4,
-    image: 'images/character/Nimue.png',
+    image: 'images/character/Nimue.webp',
   },
   {
     id: 'Ray',
@@ -583,7 +583,7 @@ export const characters = [
     element: 'chaos',
     role: 'knight',
     stars: 4,
-    image: 'images/character/Rey.png',
+    image: 'images/character/Rey.webp',
   },
   {
     id: 'Sarah',
@@ -592,7 +592,7 @@ export const characters = [
     element: 'fire',
     role: 'shooter',
     stars: 4,
-    image: 'images/character/Sarah.png',
+    image: 'images/character/Sarah.webp',
   },
   {
     id: 'Urien',
@@ -601,7 +601,7 @@ export const characters = [
     element: 'light',
     role: 'knight',
     stars: 4,
-    image: 'images/character/Urien.png',
+    image: 'images/character/Urien.webp',
   },
   {
     id: 'Elaine',
@@ -610,7 +610,7 @@ export const characters = [
     element: 'water',
     role: 'mage',
     stars: 3,
-    image: 'images/character/Elaine.png',
+    image: 'images/character/Elaine.webp',
   },
   {
     id: 'Elin',
@@ -619,7 +619,7 @@ export const characters = [
     element: 'grass',
     role: 'shooter',
     stars: 3,
-    image: 'images/character/Elin.png',
+    image: 'images/character/Elin.webp',
   },
   {
     id: 'Isis',
@@ -628,7 +628,7 @@ export const characters = [
     element: 'light',
     role: 'knight',
     stars: 3,
-    image: 'images/character/Isis.png',
+    image: 'images/character/Isis.webp',
   },
   {
     id: 'Jessi',
@@ -637,7 +637,7 @@ export const characters = [
     element: 'chaos',
     role: 'shooter',
     stars: 3,
-    image: 'images/character/Jessi.png',
+    image: 'images/character/Jessi.webp',
   },
   {
     id: 'Rachel',
@@ -646,7 +646,7 @@ export const characters = [
     element: 'grass',
     role: 'healer',
     stars: 3,
-    image: 'images/character/Rachel.png',
+    image: 'images/character/Rachel.webp',
   },
   {
     id: 'Rita',
@@ -655,6 +655,6 @@ export const characters = [
     element: 'fire',
     role: 'knight',
     stars: 3,
-    image: 'images/character/Rita.png',
+    image: 'images/character/Rita.webp',
   },
 ];

@@ -1219,10 +1219,19 @@ p {
   gap: 8px;
   margin: 5px 0;
 }
-.training-summary-row > :last-child { flex-shrink: 0; }
-.training-current { margin-top: 8px; }
-.training-checkpoint { color: var(--muted); }
-.training-checkpoint.is-complete > :last-child { color: var(--green); font-weight: 700; }
+.training-summary-row > :last-child {
+  flex-shrink: 0;
+}
+.training-current {
+  margin-top: 8px;
+}
+.training-checkpoint {
+  color: var(--muted);
+}
+.training-checkpoint.is-complete > :last-child {
+  color: var(--green);
+  font-weight: 700;
+}
 .training-summary-bar {
   appearance: none;
   display: block;
@@ -1234,17 +1243,36 @@ p {
   background: #e8ece6;
   color: #669d78;
 }
-.training-summary-bar::-webkit-progress-bar { background: #e8ece6; }
-.training-summary-bar::-webkit-progress-value { background: #669d78; border-radius: 8px; }
-.training-summary-bar::-moz-progress-bar { background: #669d78; border-radius: 8px; }
-.training-next-global, .training-progress-total {
+.training-summary-bar::-webkit-progress-bar {
+  background: #e8ece6;
+}
+.training-summary-bar::-webkit-progress-value {
+  background: #669d78;
+  border-radius: 8px;
+}
+.training-summary-bar::-moz-progress-bar {
+  background: #669d78;
+  border-radius: 8px;
+}
+.training-next-global,
+.training-progress-total {
   border-top: 1px solid var(--line);
   margin-top: 10px;
   padding-top: 10px;
 }
-.training-next-materials { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 8px; }
-.training-next-materials .node-material { margin: 0; }
-.training-progress-percent { margin-top: 3px; text-align: right; color: var(--muted); }
+.training-next-materials {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 8px;
+}
+.training-next-materials .node-material {
+  margin: 0;
+}
+.training-progress-percent {
+  margin-top: 3px;
+  text-align: right;
+  color: var(--muted);
+}
 
 /* 별도의 고정 배경층: 모바일에서도 콘텐츠 스크롤과 독립적으로 유지합니다. */
 body::before {
@@ -1253,12 +1281,12 @@ body::before {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: url('../images/Texture Background_02.png') center / cover
-    no-repeat;
+  background: url('../images/background/Texture Background_02.webp') center /
+    cover no-repeat;
 }
 @media (max-width: 700px) {
   body::before {
-    background-image: url('../images/Texture-Background_03.png');
+    background-image: url('../images/background/Texture-Background_03.webp');
   }
 }
 /* 이미지 위에 직접 놓이는 글자만 밝게 표시합니다. */
