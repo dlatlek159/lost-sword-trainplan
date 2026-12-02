@@ -1,16 +1,16 @@
-import { createTrainingProgress } from '../components/trainingProgress.js?v=20261128-7';
-import { renderMaterialList } from '../components/materialList.js?v=20261128-7';
-import { characters } from '../data/characters.js?v=20261128-7';
-import { nodeData } from '../data/nodeData.js?v=20261128-7';
-import { filterGroups } from '../data/filterOptions.js?v=20261128-7';
-import { createCharacterPortrait } from '../components/characterPortrait.js?v=20261128-7';
-import { renderNodeTree } from '../components/nodeTree.js?v=20261128-7';
+import { createTrainingProgress } from '../components/trainingProgress.js?v=20261202-1';
+import { renderMaterialList } from '../components/materialList.js?v=20261202-1';
+import { characters } from '../data/characters.js?v=20261202-1';
+import { nodeData } from '../data/nodeData.js?v=20261202-1';
+import { filterGroups } from '../data/filterOptions.js?v=20261202-1';
+import { createCharacterPortrait } from '../components/characterPortrait.js?v=20261202-1';
+import { renderNodeTree } from '../components/nodeTree.js?v=20261202-1';
 import {
   getActiveNodeIds,
   setActiveNodeIds,
   getTrainingSummary,
   getRemainingTrainingMaterials,
-} from '../state/trainingState.js?v=20261128-7';
+} from '../state/trainingState.js?v=20261202-1';
 
 export function renderCharacterDetail(container, characterId) {
   const character = characters.find((item) => item.id === characterId);

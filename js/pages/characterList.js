@@ -1,10 +1,11 @@
-import { createTrainingProgress } from "../components/trainingProgress.js?v=20261128-7";
-import { characters } from "../data/characters.js?v=20261128-7";
-import { createCharacterPortrait } from "../components/characterPortrait.js?v=20261128-7";
-import { filterGroups } from "../data/filterOptions.js?v=20261128-7";
-import { renderCharacterFilters } from "../components/characterFilters.js?v=20261128-7";
-import { addPriority, removePriority, getPriorityIds, subscribePriority } from "../state/priorityState.js?v=20261128-7";
-import { bindPriorityDragSource } from "../components/priorityPanel.js?v=20261128-10";
+import { isTrainingComplete, subscribeTraining } from "../state/trainingState.js?v=20261202-1";
+import { createTrainingProgress } from "../components/trainingProgress.js?v=20261202-1";
+import { characters } from "../data/characters.js?v=20261202-1";
+import { createCharacterPortrait } from "../components/characterPortrait.js?v=20261202-1";
+import { filterGroups } from "../data/filterOptions.js?v=20261202-1";
+import { renderCharacterFilters } from "../components/characterFilters.js?v=20261202-1";
+import { addPriority, removePriority, getPriorityIds, subscribePriority } from "../state/priorityState.js?v=20261202-1";
+import { bindPriorityDragSource } from "../components/priorityPanel.js?v=20261202-1";
 
 // 상세 화면을 방문했다 돌아와도 선택한 필터를 유지합니다.
 const selectedFilters = { role: new Set(), element: new Set() };
@@ -23,6 +24,10 @@ function syncPriorityButtons() {
   });
 }
 subscribePriority(syncPriorityButtons);
+subscribeTraining(() => {
+  const home = document.getElementById('home');
+  if (home && !home.hidden) renderCards(home);
+});
 
 
 export function renderCharacterList(container) {
@@ -35,12 +40,37 @@ export function renderCharacterList(container) {
   renderCards(container);
 }
 
+// 한 자리 월·일도 허용하며, 실제 존재하는 날짜만 정렬에 사용합니다.
+function releaseDateKey(value) {
+  if (typeof value !== 'string') return '';
+  const match = value.trim().match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+  if (!match) return '';
+  const normalized = `${match[1]}-${match[2].padStart(2, '0')}-${match[3].padStart(2, '0')}`;
+  const date = new Date(`${normalized}T00:00:00Z`);
+  return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === normalized
+    ? normalized : '';
+}
+
+// 성급 내림차순 → 같은 성급에서 미완료 우선 → 출시일 내림차순 → ID 알파벳순.
+export function compareCharacters(a, b) {
+  const starDifference = b.stars - a.stars;
+  if (starDifference !== 0) return starDifference;
+  const completionDifference = Number(isTrainingComplete(a.id)) - Number(isTrainingComplete(b.id));
+  if (completionDifference !== 0) return completionDifference;
+  const aDate = releaseDateKey(a.releaseDate);
+  const bDate = releaseDateKey(b.releaseDate);
+  if (aDate !== bDate) return aDate > bDate ? -1 : 1;
+  return a.id.localeCompare(b.id, 'en', { sensitivity: 'base' }) ||
+    a.id.localeCompare(b.id, 'en');
+}
+
 function renderCards(container) {
   const visibleCharacters = characters.filter((character) =>
     Object.entries(selectedFilters).every(
       ([key, values]) => values.size === 0 || values.has(character[key]),
     ),
   );
+  visibleCharacters.sort(compareCharacters);
   const cards = visibleCharacters.map((character) => {
     const wrapper = document.createElement("div");
     wrapper.className = "character-card";

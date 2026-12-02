@@ -1,4 +1,5 @@
-import { getTrainingProgress, subscribeTraining } from '../state/trainingState.js?v=20261128-7';
+import { renderMaterialList } from './materialList.js?v=20261202-1';
+import { getTrainingProgress, getTrainingTooltipSummary, subscribeTraining } from '../state/trainingState.js?v=20261202-1';
 
 const NS = 'http://www.w3.org/2000/svg';
 const STAR_PATH = 'M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z';
@@ -77,6 +78,26 @@ function ensureTooltip() {
   }).observe(document.body, { childList: true, subtree: true });
 }
 
+function summaryRow(label, value) {
+  const row = document.createElement('div');
+  row.className = 'training-summary-row';
+  for (const text of [label, value]) {
+    const span = document.createElement('span');
+    span.textContent = text;
+    row.append(span);
+  }
+  return row;
+}
+
+function progressBar(value, max, label) {
+  const bar = document.createElement('progress');
+  bar.className = 'training-summary-bar';
+  bar.max = max || 1;
+  bar.value = value;
+  bar.setAttribute('aria-label', label);
+  return bar;
+}
+
 function showTooltip(button) {
   ensureTooltip();
   clearTimeout(hideTimer);
@@ -84,25 +105,41 @@ function showTooltip(button) {
   trigger = button;
   const progress = getTrainingProgress(button.dataset.trainingCharacter);
   const title = document.createElement('strong');
-  title.textContent = '수련 진행 상태';
-  const note = document.createElement('p');
-  note.className = 'training-progress-note';
-  note.textContent = '별은 기본 성급이 아닌 수련 진행도를 나타냅니다.';
-  const rows = progress.details.map((stage) => {
-    const row = document.createElement('div');
-    row.className = `training-progress-row ${stage.complete ? 'is-complete' : stage.active ? 'is-progressing' : ''}`;
-    row.classList.toggle('awakening-start', stage.label === '각성 수련');
-    for (const value of [stage.label, `${stage.active}/${stage.total}`, stage.complete ? '완료' : stage.active ? '진행 중' : '']) {
-      const cell = document.createElement('span');
-      cell.textContent = value;
-      row.append(cell);
-    }
-    return row;
-  });
-  const total = document.createElement('div');
+  title.textContent = `${button.dataset.characterName} 수련 진행 상태`;
+  const summary = getTrainingTooltipSummary(button.dataset.trainingCharacter);
+  const section = document.createElement('section');
+  section.className = 'training-current';
+  section.append(summaryRow(`현재: ${summary.label}`, `${summary.active} / ${summary.total}`));
+  section.append(progressBar(summary.active, summary.total, '현재 구간 진행도'));
+  for (const checkpoint of summary.checkpoints) {
+    const row = summaryRow(checkpoint.label, checkpoint.complete ? '✓ 완료' : '미완료');
+    row.classList.add('training-checkpoint');
+    row.classList.toggle('is-complete', checkpoint.complete);
+    section.append(row);
+  }
+  const content = [title, section];
+  if (summary.nextGlobal) {
+    const next = document.createElement('section');
+    next.className = 'training-next-global';
+    const heading = document.createElement('strong');
+    heading.textContent = '다음 전역 스탯까지';
+    const target = summaryRow(`목표: ${summary.nextGlobal.label}`, `${summary.nextGlobal.remaining}개 노드 남음`);
+    const materials = document.createElement('div');
+    materials.className = 'training-next-materials';
+    renderMaterialList(materials, summary.nextGlobal.materials, '');
+    next.append(heading, target, materials);
+    content.push(next);
+  }
+  const total = document.createElement('section');
   total.className = 'training-progress-total';
-  total.textContent = `전체 진행 상태 ${progress.active}/${progress.total}`;
-  tooltip.replaceChildren(title, note, ...rows, total);
+  const percent = progress.total ? progress.active / progress.total * 100 : 0;
+  const percentText = document.createElement('p');
+  percentText.className = 'training-progress-percent';
+  percentText.textContent = `${Number(percent.toFixed(1))}% 완료`;
+  total.append(summaryRow('전체 수련 진행도', `${progress.active} / ${progress.total}`),
+    progressBar(progress.active, progress.total, '전체 수련 진행도'), percentText);
+  content.push(total);
+  tooltip.replaceChildren(...content);
   tooltip.hidden = false;
   button.setAttribute('aria-describedby', tooltip.id);
   button.setAttribute('aria-expanded', 'true');

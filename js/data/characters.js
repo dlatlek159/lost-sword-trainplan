@@ -1,9 +1,11 @@
+// releaseDate: 출시일 'YYYY-MM-DD' 또는 'YYYY-M-D' (예: '2026-9-17'). 미입력은 빈 문자열.
 // stars: 각 캐릭터의 성급(3~5성).
 // 캐릭터 추가/수정: image에 'images/파일명.png'처럼 이미지 경로를 입력하세요.
 // element: electric, water, fire, grass, light, chaos, holy / role: knight, healer, mage, shooter
 export const characters = [
   {
     id: 'Crassa',
+    releaseDate: '2026-9-17',
     name: '크라사',
     element: 'electric',
     role: 'shooter',
@@ -12,6 +14,7 @@ export const characters = [
   },
   {
     id: 'Anessa',
+    releaseDate: '2025-3-6',
     name: '아네사',
     element: 'water',
     role: 'knight',
@@ -20,6 +23,7 @@ export const characters = [
   },
   {
     id: 'Belsey',
+    releaseDate: '2025-10-16',
     name: '벨시',
     element: 'fire',
     role: 'knight',
@@ -28,6 +32,7 @@ export const characters = [
   },
   {
     id: 'Katrin',
+    releaseDate: '2025-1-16',
     name: '카트린',
     element: 'water',
     role: 'mage',
@@ -36,6 +41,7 @@ export const characters = [
   },
   {
     id: 'Circe',
+    releaseDate: '2025-1-16',
     name: '키르케',
     element: 'chaos',
     role: 'mage',
@@ -44,6 +50,7 @@ export const characters = [
   },
   {
     id: 'Claire',
+    releaseDate: '2025-1-16',
     name: '클레어',
     element: 'light',
     role: 'knight',
@@ -52,6 +59,7 @@ export const characters = [
   },
   {
     id: 'Cristina',
+    releaseDate: '2025-1-16',
     name: '크리스티나',
     element: 'fire',
     role: 'mage',
@@ -60,6 +68,7 @@ export const characters = [
   },
   {
     id: 'Dian Cecht',
+    releaseDate: '2025-6-12',
     name: '디안 케트',
     element: 'light',
     role: 'healer',
@@ -68,6 +77,7 @@ export const characters = [
   },
   {
     id: 'Elizabeth',
+    releaseDate: '2025-1-16',
     name: '엘리자베스',
     element: 'fire',
     role: 'knight',
@@ -76,6 +86,7 @@ export const characters = [
   },
   {
     id: 'Enya',
+    releaseDate: '2025-1-16',
     name: '엔야',
     element: 'fire',
     role: 'shooter',
@@ -84,6 +95,7 @@ export const characters = [
   },
   {
     id: 'Erin',
+    releaseDate: '2025-3-20',
     name: '에린',
     element: 'light',
     role: 'mage',
@@ -92,6 +104,7 @@ export const characters = [
   },
   {
     id: 'Estheria',
+    releaseDate: '2025-12-11',
     name: '에스테리아',
     element: 'chaos',
     role: 'mage',
@@ -100,6 +113,7 @@ export const characters = [
   },
   {
     id: 'Eva',
+    releaseDate: '2025-9-18',
     name: '에바',
     element: 'electric',
     role: 'mage',
@@ -108,6 +122,7 @@ export const characters = [
   },
   {
     id: 'Galahad',
+    releaseDate: '2025-2-6',
     name: '갤러해드',
     element: 'light',
     role: 'knight',
@@ -116,6 +131,7 @@ export const characters = [
   },
   {
     id: 'Gawain',
+    releaseDate: '2025-1-16',
     name: '가웨인',
     element: 'grass',
     role: 'knight',
@@ -124,6 +140,7 @@ export const characters = [
   },
   {
     id: 'Guinevere',
+    releaseDate: '2025-1-16',
     name: '가네비어',
     element: 'water',
     role: 'healer',
@@ -132,6 +149,7 @@ export const characters = [
   },
   {
     id: 'Isabel',
+    releaseDate: '2025-1-16',
     name: '이자벨',
     element: 'water',
     role: 'shooter',
@@ -140,6 +158,7 @@ export const characters = [
   },
   {
     id: 'Isolde',
+    releaseDate: '2025-1-16',
     name: '이졸데',
     element: 'grass',
     role: 'healer',
@@ -148,6 +167,7 @@ export const characters = [
   },
   {
     id: 'Joan of Arc',
+    releaseDate: '2025-1-16',
     name: '잔다르크',
     element: 'electric',
     role: 'shooter',
@@ -155,15 +175,17 @@ export const characters = [
     image: 'images/character/JoanOfArc.png',
   },
   {
-    id: 'kay',
+    id: 'Kay',
+    releaseDate: '2025-1-24',
     name: '케이',
     element: 'fire',
     role: 'knight',
     stars: 5,
-    image: 'images/character/Kei.png',
+    image: 'images/character/Kay.png',
   },
   {
     id: 'Lancelot',
+    releaseDate: '2025-5-14',
     name: '란슬롯',
     element: 'light',
     role: 'knight',
@@ -172,6 +194,7 @@ export const characters = [
   },
   {
     id: 'Lilith',
+    releaseDate: '2025-1-16',
     name: '릴리스',
     element: 'chaos',
     role: 'knight',
@@ -180,6 +203,7 @@ export const characters = [
   },
   {
     id: 'Lisa',
+    releaseDate: '2025-2-20',
     name: '리사',
     element: 'chaos',
     role: 'shooter',
@@ -188,6 +212,7 @@ export const characters = [
   },
   {
     id: 'Lohengrin',
+    releaseDate: '2025-8-21',
     name: '로엔 그린',
     element: 'chaos',
     role: 'knight',
@@ -196,14 +221,16 @@ export const characters = [
   },
   {
     id: 'Lua',
+    releaseDate: '2025-1-16',
     name: '루아',
-    element: 'water',
+    element: 'electric',
     role: 'knight',
     stars: 5,
     image: 'images/character/Lua.png',
   },
   {
     id: 'Lucy',
+    releaseDate: '2025-1-16',
     name: '루시',
     element: 'chaos',
     role: 'knight',
@@ -212,6 +239,7 @@ export const characters = [
   },
   {
     id: 'Lueira',
+    releaseDate: '2026-1-22',
     name: '루에이라',
     element: 'water',
     role: 'healer',
@@ -220,6 +248,7 @@ export const characters = [
   },
   {
     id: 'Merlin',
+    releaseDate: '2025-1-16',
     name: '멀린',
     element: 'holy',
     // 합류 1·3·5·7: 자료의 1성·3성·5성·각성 전역 스탯.
@@ -235,6 +264,7 @@ export const characters = [
   },
   {
     id: 'Mia',
+    releaseDate: '2025-1-16',
     name: '미아',
     element: 'electric',
     role: 'knight',
@@ -243,6 +273,7 @@ export const characters = [
   },
   {
     id: 'Morgana',
+    releaseDate: '2025-1-16',
     name: '모르가나',
     element: 'chaos',
     role: 'mage',
@@ -251,6 +282,7 @@ export const characters = [
   },
   {
     id: 'Morgan Le Fay',
+    releaseDate: '2026-1-8',
     name: '모건 르 페이',
     element: 'holy',
     // 합류 1·3·5·7: 자료의 1성·3성·5성·각성 전역 스탯.
@@ -266,6 +298,7 @@ export const characters = [
   },
   {
     id: 'Morgause',
+    releaseDate: '2025-1-16',
     name: '모르가즈',
     element: 'fire',
     role: 'mage',
@@ -273,7 +306,8 @@ export const characters = [
     image: 'images/character/Morgause.png',
   },
   {
-    id: 'NEO Bedivere',
+    id: 'Bedivere_Neo',
+    releaseDate: '2025-7-10',
     name: '진 베디비어',
     element: 'holy',
     // 합류 1·3·5·7: 자료의 1성·3성·5성·각성 전역 스탯.
@@ -285,10 +319,11 @@ export const characters = [
     ],
     role: 'shooter',
     stars: 5,
-    image: 'images/character/NeoBedivere.png',
+    image: 'images/character/Bedivere_Neo.png',
   },
   {
     id: 'Nesha',
+    releaseDate: '2026-2-6',
     name: '네샤',
     element: 'light',
     role: 'shooter',
@@ -297,6 +332,7 @@ export const characters = [
   },
   {
     id: 'palamedes',
+    releaseDate: '2025-11-13',
     name: '팔라메데스',
     element: 'grass',
     role: 'knight',
@@ -305,6 +341,7 @@ export const characters = [
   },
   {
     id: 'Percival',
+    releaseDate: '2025-1-16',
     name: '퍼시벌',
     element: 'water',
     role: 'knight',
@@ -313,6 +350,7 @@ export const characters = [
   },
   {
     id: 'Ran',
+    releaseDate: '2025-1-16',
     name: '란',
     element: 'holy',
     // 합류 1·3·5·7: 자료의 1성·3성·5성·각성 전역 스탯.
@@ -328,6 +366,7 @@ export const characters = [
   },
   {
     id: 'Ria',
+    releaseDate: '2025-1-16',
     name: '리아',
     element: 'fire',
     role: 'healer',
@@ -335,15 +374,17 @@ export const characters = [
     image: 'images/character/Ria.png',
   },
   {
-    id: 'Summer Merry',
+    id: 'Merry_Summer',
+    releaseDate: '2025-7-24',
     name: '해변의 메리',
     element: 'water',
     role: 'mage',
     stars: 5,
-    image: 'images/character/SummerMerry.png',
+    image: 'images/character/Merry_Summer.png',
   },
   {
     id: 'Tiamet',
+    releaseDate: '2025-4-17',
     name: '티아마트',
     element: 'holy',
     // 합류 1·3·5·7: 자료의 1성·3성·5성·각성 전역 스탯.
@@ -359,6 +400,7 @@ export const characters = [
   },
   {
     id: 'Tristan',
+    releaseDate: '2025-1-16',
     name: '트리스탄',
     element: 'grass',
     role: 'shooter',
@@ -367,6 +409,7 @@ export const characters = [
   },
   {
     id: 'Vivian',
+    releaseDate: '2025-1-16',
     name: '비비안',
     element: 'grass',
     role: 'mage',
@@ -375,6 +418,7 @@ export const characters = [
   },
   {
     id: 'Karishara',
+    releaseDate: '2026-4-16',
     name: '카리샤라',
     element: 'fire',
     role: 'mage',
@@ -382,15 +426,17 @@ export const characters = [
     image: 'images/character/Karishara.png',
   },
   {
-    id: 'Maid Rita',
+    id: 'Rita_Maid',
+    releaseDate: '2026-4-16',
     name: '메이드 리타',
     element: 'fire',
     role: 'healer',
     stars: 5,
-    image: 'images/character/MaidRita.png',
+    image: 'images/character/Rita_Maid.png',
   },
   {
     id: 'Agravaine',
+    releaseDate: '2026-5-14',
     name: '아그라베인',
     element: 'chaos',
     role: 'shooter',
@@ -399,6 +445,7 @@ export const characters = [
   },
   {
     id: 'Lumi',
+    releaseDate: '2026-6-11',
     name: '루미',
     element: 'electric',
     role: 'knight',
@@ -407,6 +454,7 @@ export const characters = [
   },
   {
     id: 'Clarisse',
+    releaseDate: '2026-7-23',
     name: '클라리스',
     element: 'fire',
     role: 'knight',
@@ -415,6 +463,7 @@ export const characters = [
   },
   {
     id: 'Nia',
+    releaseDate: '2026-8-20',
     name: '니아',
     element: 'light',
     role: 'knight',
@@ -423,6 +472,7 @@ export const characters = [
   },
   {
     id: 'Caira',
+    releaseDate: '2026-11-12',
     name: '카이라',
     element: 'fire',
     role: 'knight',
@@ -430,7 +480,8 @@ export const characters = [
     image: 'images/character/Caira.png',
   },
   {
-    id: 'Flame Kay',
+    id: 'Kay_Flame',
+    releaseDate: '2026-7-10',
     name: '염제 케이',
     element: 'holy',
     // 합류 1·3·5·7: 자료의 1성·3성·5성·각성 전역 스탯.
@@ -442,10 +493,11 @@ export const characters = [
     ],
     role: 'knight',
     stars: 5,
-    image: 'images/character/FlameKei.png',
+    image: 'images/character/Kay_Flame.png',
   },
   {
     id: 'Lilia',
+    releaseDate: '2026-10-15',
     name: '릴리아',
     element: 'chaos',
     role: 'healer',
@@ -454,6 +506,7 @@ export const characters = [
   },
   {
     id: 'Baylin',
+    releaseDate: '2025-1-16',
     name: '베이린',
     element: 'grass',
     role: 'knight',
@@ -462,6 +515,7 @@ export const characters = [
   },
   {
     id: 'Bedivere',
+    releaseDate: '2025-1-16',
     name: '베디비어',
     element: 'grass',
     role: 'shooter',
@@ -470,6 +524,7 @@ export const characters = [
   },
   {
     id: 'Esmeralda',
+    releaseDate: '2025-1-16',
     name: '에스메랄다',
     element: 'light',
     role: 'healer',
@@ -478,6 +533,7 @@ export const characters = [
   },
   {
     id: 'Ethan',
+    releaseDate: '2025-1-16',
     name: '에단',
     element: 'water',
     role: 'knight',
@@ -486,6 +542,7 @@ export const characters = [
   },
   {
     id: 'Gaheris',
+    releaseDate: '2025-1-16',
     name: '가헤리스',
     element: 'fire',
     role: 'knight',
@@ -494,14 +551,16 @@ export const characters = [
   },
   {
     id: 'Rowena',
+    releaseDate: '2025-1-16',
     name: '로헨나',
     element: 'chaos',
     role: 'mage',
     stars: 4,
-    image: 'images/character/Media.png',
+    image: 'images/character/Rowena.png',
   },
   {
     id: 'Merry',
+    releaseDate: '2025-1-16',
     name: '메리',
     element: 'grass',
     role: 'mage',
@@ -510,6 +569,7 @@ export const characters = [
   },
   {
     id: 'Nymue',
+    releaseDate: '2025-1-16',
     name: '니무에',
     element: 'water',
     role: 'mage',
@@ -518,6 +578,7 @@ export const characters = [
   },
   {
     id: 'Ray',
+    releaseDate: '2025-1-16',
     name: '레이',
     element: 'chaos',
     role: 'knight',
@@ -526,6 +587,7 @@ export const characters = [
   },
   {
     id: 'Sarah',
+    releaseDate: '2025-1-16',
     name: '사라',
     element: 'fire',
     role: 'shooter',
@@ -534,6 +596,7 @@ export const characters = [
   },
   {
     id: 'Urien',
+    releaseDate: '2025-1-16',
     name: '우리엔',
     element: 'light',
     role: 'knight',
@@ -542,6 +605,7 @@ export const characters = [
   },
   {
     id: 'Elaine',
+    releaseDate: '2025-1-16',
     name: '엘레인',
     element: 'water',
     role: 'mage',
@@ -550,6 +614,7 @@ export const characters = [
   },
   {
     id: 'Elin',
+    releaseDate: '2025-1-16',
     name: '엘린',
     element: 'grass',
     role: 'shooter',
@@ -558,6 +623,7 @@ export const characters = [
   },
   {
     id: 'Isis',
+    releaseDate: '2025-1-16',
     name: '이시스',
     element: 'light',
     role: 'knight',
@@ -566,6 +632,7 @@ export const characters = [
   },
   {
     id: 'Jessi',
+    releaseDate: '2025-1-16',
     name: '제시',
     element: 'chaos',
     role: 'shooter',
@@ -574,6 +641,7 @@ export const characters = [
   },
   {
     id: 'Rachel',
+    releaseDate: '2025-1-16',
     name: '레이첼',
     element: 'grass',
     role: 'healer',
@@ -582,6 +650,7 @@ export const characters = [
   },
   {
     id: 'Rita',
+    releaseDate: '2025-1-16',
     name: '리타',
     element: 'fire',
     role: 'knight',

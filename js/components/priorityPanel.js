@@ -1,14 +1,14 @@
-import { createTrainingProgress } from "./trainingProgress.js?v=20261128-7";
-import { characters } from "../data/characters.js?v=20261128-7";
-import { createCharacterPortrait } from "./characterPortrait.js?v=20261128-7";
+import { createTrainingProgress } from "./trainingProgress.js?v=20261202-1";
+import { characters } from "../data/characters.js?v=20261202-1";
+import { createCharacterPortrait } from "./characterPortrait.js?v=20261202-1";
 import {
   getPriorityIds,
   addPriority,
   removePriority,
   movePriority,
   subscribePriority,
-} from "../state/priorityState.js?v=20261128-7";
-import { isTrainingComplete, subscribeTraining } from "../state/trainingState.js?v=20261128-7";
+} from "../state/priorityState.js?v=20261202-1";
+import { isTrainingComplete, subscribeTraining } from "../state/trainingState.js?v=20261202-1";
 
 const DRAG_TYPE = "application/x-character-priority";
 const byId = new Map(characters.map((character) => [character.id, character]));

@@ -1,4 +1,4 @@
-import { nodeData } from "../data/nodeData.js?v=20261128-7";
+import { nodeData } from "../data/nodeData.js?v=20261202-1";
 
 export const TRAINING_STORAGE_KEY = "character-archive.training.v1";
 
@@ -136,9 +136,12 @@ export function getRemainingTrainingMaterials(characterId) {
   const tree = nodeData[characterId];
   if (!tree) return [];
   const active = getActiveNodeIds(characterId);
+  return sumNodeMaterials(tree.nodes.filter((node) => !active.has(node.id)));
+}
+
+function sumNodeMaterials(nodes) {
   const totals = new Map();
-  for (const node of tree.nodes) {
-    if (active.has(node.id)) continue;
+  for (const node of nodes) {
     for (const material of node.materials ?? []) {
       const total = totals.get(material.id) ?? { ...material, count: 0 };
       total.count += material.count;
@@ -202,5 +205,53 @@ export function getTrainingProgress(characterId) {
       normal: stage.ratio,
       awakening: Math.max(0, Math.min(1, awakeningRatio * 5 - index)),
     })),
+  };
+}
+
+// 툴팁은 현재 소노드 구간과 가장 가까운 미완료 전역 합류만 요약합니다.
+export function getTrainingTooltipSummary(characterId) {
+  const tree = nodeData[characterId];
+  if (!tree) return null;
+  const active = getActiveNodeIds(characterId);
+  let stage = 6;
+  for (let index = 0; index <= 6; index++) {
+    const small = tree.nodes.filter((node) => node.stage === index);
+    if (small.some((node) => !active.has(node.id)) ||
+        (index > 0 && !active.has(`merge-${index}`))) {
+      stage = index;
+      break;
+    }
+  }
+  const small = tree.nodes.filter((node) => node.stage === stage);
+  const checkpoint = (number) => ({
+    label: `${number >= 6 ? '각성' : `${number}성`} ${number % 2 ? '전역 스탯' : '스킬'}`,
+    complete: active.has(`merge-${number}`),
+  });
+  const target = tree.nodes.find((node) => node.scope === 'global' && !active.has(node.id));
+  let nextGlobal = null;
+  if (target) {
+    const parents = new Map(tree.nodes.map((node) => [node.id, []]));
+    for (const [from, to] of tree.edges) parents.get(to).push(from);
+    const required = new Set();
+    const visit = (id) => {
+      if (required.has(id)) return;
+      required.add(id);
+      for (const parent of parents.get(id) ?? []) visit(parent);
+    };
+    visit(target.id);
+    const remaining = tree.nodes.filter((node) =>
+      required.has(node.id) && node.id !== tree.initialNodeId && !active.has(node.id));
+    nextGlobal = {
+      label: checkpoint(target.mergeNumber).label,
+      remaining: remaining.length,
+      materials: sumNodeMaterials(remaining),
+    };
+  }
+  return {
+    label: stage === 0 ? '명함 수련' : stage === 6 ? '각성 수련' : `${stage}성 수련`,
+    active: small.filter((node) => active.has(node.id)).length,
+    total: small.length,
+    checkpoints: stage === 0 ? [] : stage === 6 ? [checkpoint(6), checkpoint(7)] : [checkpoint(stage)],
+    nextGlobal,
   };
 }
