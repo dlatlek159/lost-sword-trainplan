@@ -1,11 +1,11 @@
-import { isTrainingComplete, subscribeTraining } from "../state/trainingState.js?v=20261202-1";
-import { createTrainingProgress } from "../components/trainingProgress.js?v=20261202-1";
-import { characters } from "../data/characters.js?v=20261202-1";
-import { createCharacterPortrait } from "../components/characterPortrait.js?v=20261202-1";
-import { filterGroups } from "../data/filterOptions.js?v=20261202-1";
-import { renderCharacterFilters } from "../components/characterFilters.js?v=20261202-1";
-import { addPriority, removePriority, getPriorityIds, subscribePriority } from "../state/priorityState.js?v=20261202-1";
-import { bindPriorityDragSource } from "../components/priorityPanel.js?v=20261202-1";
+import { isTrainingComplete, subscribeTraining } from "../state/trainingState.js?v=20261202-4";
+import { createTrainingProgress } from "../components/trainingProgress.js?v=20261202-4";
+import { characters } from "../data/characters.js?v=20261202-4";
+import { createCharacterPortrait } from "../components/characterPortrait.js?v=20261202-4";
+import { filterGroups } from "../data/filterOptions.js?v=20261202-4";
+import { renderCharacterFilters } from "../components/characterFilters.js?v=20261202-4";
+import { addPriority, removePriority, getPriorityIds, subscribePriority } from "../state/priorityState.js?v=20261202-4";
+import { bindPriorityDragSource } from "../components/priorityPanel.js?v=20261202-4";
 
 // 상세 화면을 방문했다 돌아와도 선택한 필터를 유지합니다.
 const selectedFilters = { role: new Set(), element: new Set() };

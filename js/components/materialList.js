@@ -4,6 +4,7 @@ export function renderMaterialList(container, materials, label) {
   for (const material of materials) {
     const item = document.createElement('span');
     item.className = 'node-material';
+    item.dataset.material = material.id;
     item.title = material.name;
     const icon = document.createElement('img');
     icon.src = material.image;

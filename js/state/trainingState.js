@@ -1,4 +1,4 @@
-import { nodeData } from "../data/nodeData.js?v=20261202-1";
+import { nodeData } from "../data/nodeData.js?v=20261202-4";
 
 export const TRAINING_STORAGE_KEY = "character-archive.training.v1";
 
@@ -148,8 +148,7 @@ function sumNodeMaterials(nodes) {
       totals.set(material.id, total);
     }
   }
-  const order = ['Soul', 'RareSoul', 'SkillPage'];
-  const rank = (id) => order.includes(id) ? order.indexOf(id) : order.length;
+  const rank = (id) => id === 'Soul' ? 0 : id === 'RareSoul' ? 1 : id.startsWith('TrainingStone_') ? 2 : id === 'SkillPage' ? 3 : 4;
   return [...totals.values()].filter((material) => material.count > 0)
     .sort((a, b) => rank(a.id) - rank(b.id));
 }

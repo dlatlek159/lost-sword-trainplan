@@ -1,5 +1,5 @@
-import { getTrainingState, replaceTrainingState } from "../state/trainingState.js?v=20261202-1";
-import { getPriorityIds, replacePriorityIds } from "../state/priorityState.js?v=20261202-1";
+import { getTrainingState, replaceTrainingState } from "../state/trainingState.js?v=20261202-4";
+import { getPriorityIds, replacePriorityIds } from "../state/priorityState.js?v=20261202-4";
 
 const FORMAT = "character-archive-backup";
 

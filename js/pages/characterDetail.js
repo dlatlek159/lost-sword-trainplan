@@ -1,16 +1,17 @@
-import { createTrainingProgress } from '../components/trainingProgress.js?v=20261202-1';
-import { renderMaterialList } from '../components/materialList.js?v=20261202-1';
-import { characters } from '../data/characters.js?v=20261202-1';
-import { nodeData } from '../data/nodeData.js?v=20261202-1';
-import { filterGroups } from '../data/filterOptions.js?v=20261202-1';
-import { createCharacterPortrait } from '../components/characterPortrait.js?v=20261202-1';
-import { renderNodeTree } from '../components/nodeTree.js?v=20261202-1';
+import { bindNodeInfoTooltip } from '../components/nodeInfoTooltip.js?v=20261202-4';
+import { createTrainingProgress, renderTrainingSummary } from '../components/trainingProgress.js?v=20261202-4';
+import { renderMaterialList } from '../components/materialList.js?v=20261202-4';
+import { characters } from '../data/characters.js?v=20261202-4';
+import { nodeData } from '../data/nodeData.js?v=20261202-4';
+import { filterGroups } from '../data/filterOptions.js?v=20261202-4';
+import { createCharacterPortrait } from '../components/characterPortrait.js?v=20261202-4';
+import { renderNodeTree } from '../components/nodeTree.js?v=20261202-4';
 import {
   getActiveNodeIds,
   setActiveNodeIds,
   getTrainingSummary,
   getRemainingTrainingMaterials,
-} from '../state/trainingState.js?v=20261202-1';
+} from '../state/trainingState.js?v=20261202-4';
 
 export function renderCharacterDetail(container, characterId) {
   const character = characters.find((item) => item.id === characterId);
@@ -26,16 +27,11 @@ export function renderCharacterDetail(container, characterId) {
       <aside class="profile" id="profile">
         <h2></h2>
         <div class="badges"></div>
+        <section class="info profile-training-summary" aria-label="수련 진행 상태" aria-live="polite"></section>
         <section class="info remaining-materials" aria-labelledby="remaining-materials-title">
           <h3 id="remaining-materials-title">수련 완료까지</h3>
           <p id="remaining-materials" aria-live="polite"></p>
         </section>
-        <div class="info" aria-live="polite">
-          <h3 id="option-title"></h3>
-          <p id="option-description"></p>
-          <br>
-          <small id="option-kind"></small>
-        </div>
       </aside>
       <section class="tree-panel" aria-label="캐릭터 옵션 트리">
         <header class="tree-header">
@@ -91,24 +87,21 @@ export function renderCharacterDetail(container, characterId) {
 
   const trainingBadge = document.createElement('span');
   trainingBadge.className = 'profile-training';
-  trainingBadge.append(document.createTextNode('수련 '), createTrainingProgress(character));
+  trainingBadge.append(document.createTextNode('수련 '), createTrainingProgress(character, { interactive: false }));
   profile.querySelector('.badges').append(trainingBadge);
-
-  const description = {
-    kind: profile.querySelector('#option-kind'),
-    title: profile.querySelector('#option-title'),
-    text: profile.querySelector('#option-description'),
-  };
 
   function updateRemainingMaterials() {
     const materials = getRemainingTrainingMaterials(characterId);
     const target = profile.querySelector('#remaining-materials');
-    renderMaterialList(target, materials, '재화 : ');
+    target.className = 'training-next-materials';
+    renderMaterialList(target, materials, '');
+    renderTrainingSummary(profile.querySelector('.profile-training-summary'), character, { includeTotal: false, includeTitle: false });
     if (!materials.length)
       target.append(document.createTextNode('없음 (수련 완료)'));
   }
   updateRemainingMaterials();
 
+  bindNodeInfoTooltip(container.querySelector('#tree'), characterId, treeData);
   renderNodeTree(container.querySelector('#tree'), treeData, {
     initialActiveNodeIds: getActiveNodeIds(characterId),
     onStateChange: (ids) => {
@@ -124,14 +117,6 @@ export function renderCharacterDetail(container, characterId) {
       },
     ),
     startLabel: `${character.name} 시작 노드 · 활성 효과 합계`,
-    // 트리는 선택한 데이터만 전달하고, 페이지가 설명 영역을 갱신합니다.
-    onSelect(node) {
-      const isPortrait = node.id === treeData.initialNodeId;
-      description.kind.hidden = isPortrait;
-      description.title.hidden = isPortrait;
-      renderMaterialList(description.kind, node.materials ?? [], '재화 : ');
-      description.title.textContent = node.infoTitle ?? node.name;
-      description.text.textContent = node.description;
-    },
+
   });
 }

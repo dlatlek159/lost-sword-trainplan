@@ -1,5 +1,5 @@
-import { renderMaterialList } from './materialList.js?v=20261202-1';
-import { getTrainingProgress, getTrainingTooltipSummary, subscribeTraining } from '../state/trainingState.js?v=20261202-1';
+import { renderMaterialList } from './materialList.js?v=20261202-4';
+import { getTrainingProgress, getTrainingTooltipSummary, subscribeTraining } from '../state/trainingState.js?v=20261202-4';
 
 const NS = 'http://www.w3.org/2000/svg';
 const STAR_PATH = 'M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z';
@@ -98,15 +98,11 @@ function progressBar(value, max, label) {
   return bar;
 }
 
-function showTooltip(button) {
-  ensureTooltip();
-  clearTimeout(hideTimer);
-  if (trigger !== button) hideTooltip();
-  trigger = button;
-  const progress = getTrainingProgress(button.dataset.trainingCharacter);
+export function renderTrainingSummary(container, character, { includeTotal = true, includeTitle = true } = {}) {
+  const progress = getTrainingProgress(character.id);
   const title = document.createElement('strong');
-  title.textContent = `${button.dataset.characterName} 수련 진행 상태`;
-  const summary = getTrainingTooltipSummary(button.dataset.trainingCharacter);
+  title.textContent = `${character.name} 수련 진행 상태`;
+  const summary = getTrainingTooltipSummary(character.id);
   const section = document.createElement('section');
   section.className = 'training-current';
   section.append(summaryRow(`현재: ${summary.label}`, `${summary.active} / ${summary.total}`));
@@ -117,7 +113,7 @@ function showTooltip(button) {
     row.classList.toggle('is-complete', checkpoint.complete);
     section.append(row);
   }
-  const content = [title, section];
+  const content = includeTitle ? [title, section] : [section];
   if (summary.nextGlobal) {
     const next = document.createElement('section');
     next.className = 'training-next-global';
@@ -130,6 +126,7 @@ function showTooltip(button) {
     next.append(heading, target, materials);
     content.push(next);
   }
+  if (includeTotal) {
   const total = document.createElement('section');
   total.className = 'training-progress-total';
   const percent = progress.total ? progress.active / progress.total * 100 : 0;
@@ -139,7 +136,16 @@ function showTooltip(button) {
   total.append(summaryRow('전체 수련 진행도', `${progress.active} / ${progress.total}`),
     progressBar(progress.active, progress.total, '전체 수련 진행도'), percentText);
   content.push(total);
-  tooltip.replaceChildren(...content);
+  }
+  container.replaceChildren(...content);
+}
+
+function showTooltip(button) {
+  ensureTooltip();
+  clearTimeout(hideTimer);
+  if (trigger !== button) hideTooltip();
+  trigger = button;
+  renderTrainingSummary(tooltip, { id: button.dataset.trainingCharacter, name: button.dataset.characterName });
   tooltip.hidden = false;
   button.setAttribute('aria-describedby', tooltip.id);
   button.setAttribute('aria-expanded', 'true');
@@ -158,15 +164,17 @@ function update(button) {
   button.setAttribute('aria-label', `${button.dataset.characterName} 수련 진행 상태 ${progress.active}/${progress.total}${progress.complete ? ', 각성 완료' : ''}`);
 }
 
-export function createTrainingProgress(character) {
-  const button = document.createElement('button');
-  button.type = 'button';
+export function createTrainingProgress(character, { interactive = true } = {}) {
+  const button = document.createElement(interactive ? 'button' : 'span');
+  if (interactive) button.type = 'button';
+  else button.setAttribute('role', 'img');
   button.className = 'training-progress';
   button.dataset.trainingCharacter = character.id;
   button.dataset.characterName = character.name;
-  button.setAttribute('aria-expanded', 'false');
   button.draggable = false;
   update(button);
+  if (!interactive) return button;
+  button.setAttribute('aria-expanded', 'false');
   button.addEventListener('pointerenter', (event) => {
     if (event.pointerType !== 'touch') showTooltip(button);
   });
