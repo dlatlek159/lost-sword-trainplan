@@ -1,4 +1,7 @@
-import { getActiveNodeIds, subscribeTraining } from '../state/trainingState.js?v=20261202-4';
+import {
+  getActiveNodeIds,
+  subscribeTraining,
+} from '../state/trainingState.js?v=20261202-4';
 import { renderMaterialList } from './materialList.js?v=20261202-4';
 
 let tooltip;
@@ -14,26 +17,40 @@ function hide() {
 }
 
 // 같은 설명 항목의 숫자만 비교하며 문구가 다른 항목은 색상을 표시하지 않습니다.
-export function renderComparedDescription(container, description, baseline = '') {
+export function renderComparedDescription(
+  container,
+  description,
+  baseline = '',
+) {
   const previous = baseline.split('\n');
   container.replaceChildren();
   description.split('\n').forEach((line, index) => {
     if (index) container.append(document.createTextNode('\n'));
     const oldLine = previous[index] ?? '';
-    const sameField = line.replace(/\d+(?:\.\d+)?/g, '#') === oldLine.replace(/\d+(?:\.\d+)?/g, '#');
-    const oldNumbers = [...oldLine.matchAll(/\d+(?:\.\d+)?/g)].map((match) => Number(match[0]));
+    const sameField =
+      line.replace(/\d+(?:\.\d+)?/g, '#') ===
+      oldLine.replace(/\d+(?:\.\d+)?/g, '#');
+    const oldNumbers = [...oldLine.matchAll(/\d+(?:\.\d+)?/g)].map((match) =>
+      Number(match[0]),
+    );
     let offset = 0;
     let numberIndex = 0;
     for (const match of line.matchAll(/\d+(?:\.\d+)?/g)) {
-      container.append(document.createTextNode(line.slice(offset, match.index)));
+      container.append(
+        document.createTextNode(line.slice(offset, match.index)),
+      );
       const old = oldNumbers[numberIndex++];
       const value = Number(match[0]);
       if (sameField && old !== undefined && value !== old) {
         const span = document.createElement('span');
-        span.className = value > old ? 'skill-value-increase' : 'skill-value-decrease';
+        span.className =
+          value > old ? 'skill-value-increase' : 'skill-value-decrease';
         span.textContent = match[0];
         span.title = `현재 활성 스킬 수치: ${old}`;
-        span.setAttribute('aria-label', `${match[0]} (${old}에서 ${value > old ? '증가' : '감소'})`);
+        span.setAttribute(
+          'aria-label',
+          `${match[0]} (${old}에서 ${value > old ? '증가' : '감소'})`,
+        );
         container.append(span);
       } else container.append(document.createTextNode(match[0]));
       offset = match.index + match[0].length;
@@ -52,12 +69,21 @@ function ensureTooltip() {
   document.body.append(tooltip);
   tooltip.addEventListener('pointerenter', () => clearTimeout(dismissTimer));
   tooltip.addEventListener('pointerleave', hide);
-  document.addEventListener('keydown', (event) => { if (event.key === 'Escape') hide(); });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') hide();
+  });
   window.addEventListener('hashchange', hide);
   window.addEventListener('resize', hide);
-  window.addEventListener('scroll', (event) => { if (!tooltip.contains(event.target)) hide(); }, true);
+  window.addEventListener(
+    'scroll',
+    (event) => {
+      if (!tooltip.contains(event.target)) hide();
+    },
+    true,
+  );
   document.addEventListener('pointerdown', (event) => {
-    if (!anchor?.contains(event.target) && !tooltip.contains(event.target)) hide();
+    if (!anchor?.contains(event.target) && !tooltip.contains(event.target))
+      hide();
   });
 }
 
@@ -67,17 +93,25 @@ export function bindNodeInfoTooltip(container, characterId, treeData) {
   ensureTooltip();
   const nodes = new Map(treeData.nodes.map((node) => [node.id, node]));
   refresh = () => {
-    if (!anchor?.isConnected) { hide(); return; }
+    if (!anchor?.isConnected) {
+      hide();
+      return;
+    }
     const node = nodes.get(anchor.dataset.node);
     if (!node) return;
     const active = getActiveNodeIds(characterId);
-    const currentSkill = treeData.nodes.filter((item) => item.scope === 'skill' && active.has(item.id))
+    const currentSkill = treeData.nodes
+      .filter((item) => item.scope === 'skill' && active.has(item.id))
       .sort((a, b) => b.skillLevel - a.skillLevel)[0];
     const title = document.createElement('strong');
     title.textContent = node.infoTitle ?? node.name;
     const description = document.createElement('p');
     description.className = 'node-info-description';
-    renderComparedDescription(description, node.description ?? '', node.scope === 'skill' ? currentSkill?.description : '');
+    renderComparedDescription(
+      description,
+      node.description ?? '',
+      node.scope === 'skill' ? currentSkill?.description : '',
+    );
     const materials = document.createElement('div');
     materials.className = 'node-info-materials';
     renderMaterialList(materials, node.materials ?? [], '');
@@ -93,7 +127,10 @@ export function bindNodeInfoTooltip(container, characterId, treeData) {
     const button = event.target.closest('[data-node]');
     if (!button || button.dataset.node === treeData.initialNodeId) return;
     clearTimeout(dismissTimer);
-    if (anchor !== button) { hide(); anchor = button; }
+    if (anchor !== button) {
+      hide();
+      anchor = button;
+    }
     refresh();
   };
   const leave = (event) => {

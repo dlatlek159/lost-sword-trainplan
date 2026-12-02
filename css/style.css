@@ -285,8 +285,8 @@ p {
 }
 .info {
   border-top: 1px solid var(--line);
-  padding-top: 18px;
-  margin-top: 22px;
+  padding-top: 10px;
+  margin-top: 12px;
 }
 .info small {
   color: var(--green);
@@ -294,8 +294,8 @@ p {
   letter-spacing: 1px;
 }
 .info h3 {
-  font-size: 17px;
-  margin: 8px 0;
+  font-size: 16px;
+  margin: 0px;
 }
 .node-material {
   display: inline-flex;
@@ -583,9 +583,9 @@ p {
   font-weight: 700;
 }
 
-/* 목록의 실제 5열 카드 너비를 공통 컨테이너 기준으로 계산합니다. */
+/* 시작 초상화는 모바일 800px 화면의 카드 너비(142.4px)를 최대 크기로 사용합니다. */
 .node.portrait-node {
-  width: calc((100cqw - 4 * var(--character-column-gap)) / 5);
+  width: min(142.4px, calc((100cqw - 4 * var(--character-column-gap)) / 5));
   min-height: 0;
   aspect-ratio: 256 / 340;
   padding: 0;
@@ -928,20 +928,6 @@ p {
 .priority-add.is-registered:hover,
 .priority-add.is-registered:focus-visible {
   color: #c62828;
-}
-.priority-open #home .grid {
-  justify-content: center;
-  grid-template-columns: repeat(4, minmax(0, 256px));
-}
-@container (max-width: 650px) {
-  .priority-open #home .grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-@container (max-width: 350px) {
-  .priority-open #home .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 @media (min-width: 701px) and (max-width: 1200px) {
   .priority-panel {
@@ -1308,23 +1294,34 @@ body::before {
   color: #d1e6b5;
 }
 
-/* PC 기본 목록은 7열. 패널을 열었을 때와 모바일의 기존 배치는 유지합니다. */
+/* 패널 열림 여부와 관계없이 PC는 7열, 모바일은 기본 5열을 유지합니다. */
 @media (min-width: 801px) {
-  .workspace:not(.priority-open) #home .grid {
+  .workspace #home .grid {
     grid-template-columns: repeat(7, minmax(0, 1fr));
   }
 }
 
 /* 상세 프로필은 요약 → 완료까지 재화 순서로 표시합니다. */
-.profile-training-summary .training-current { margin-top: 0; }
-.profile-training-summary .training-summary-row { flex-wrap: wrap; gap: 2px 8px; }
-.profile-training-summary .training-checkpoint {
+.profile-training-summary .training-current {
+  margin-top: 0;
+}
+.profile-training-summary .training-summary-row {
+  flex-wrap: wrap;
+  gap: 2px 8px;
+}
+.profile-training-summary .training-checkpoint,
+.profile-training-summary .training-next-global .training-summary-row {
   font-size: 12px;
 }
-.profile-training-summary .training-next-global .training-summary-row > :last-child {
+.profile-training-summary
+  .training-next-global
+  .training-summary-row
+  > :last-child {
   display: none;
 }
-.profile .training-next-materials { margin-top: 8px; }
+.profile .training-next-materials {
+  margin-top: 8px;
+}
 /* 남은 재료만 데이터 순서대로 채우고, 완료 문구는 전체 너비를 사용합니다. */
 .training-next-materials:not(:has(.node-material)) {
   display: block;
@@ -1345,7 +1342,20 @@ body::before {
   font-size: 12px;
   line-height: 1.6;
 }
-.node-info-description { white-space: pre-wrap; margin-top: 8px; }
-.node-info-materials { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 6px; }
-.skill-value-increase { color: #c62828; font-weight: 700; }
-.skill-value-decrease { color: #1565c0; font-weight: 700; }
+.node-info-description {
+  white-space: pre-wrap;
+  margin-top: 8px;
+}
+.node-info-materials {
+  border-top: 1px solid var(--line);
+  margin-top: 8px;
+  padding-top: 6px;
+}
+.skill-value-increase {
+  color: #c62828;
+  font-weight: 700;
+}
+.skill-value-decrease {
+  color: #1565c0;
+  font-weight: 700;
+}

@@ -1,5 +1,8 @@
 import { bindNodeInfoTooltip } from '../components/nodeInfoTooltip.js?v=20261202-4';
-import { createTrainingProgress, renderTrainingSummary } from '../components/trainingProgress.js?v=20261202-4';
+import {
+  createTrainingProgress,
+  renderTrainingSummary,
+} from '../components/trainingProgress.js?v=20261202-4';
 import { renderMaterialList } from '../components/materialList.js?v=20261202-4';
 import { characters } from '../data/characters.js?v=20261202-4';
 import { nodeData } from '../data/nodeData.js?v=20261202-4';
@@ -87,7 +90,10 @@ export function renderCharacterDetail(container, characterId) {
 
   const trainingBadge = document.createElement('span');
   trainingBadge.className = 'profile-training';
-  trainingBadge.append(document.createTextNode('수련 '), createTrainingProgress(character, { interactive: false }));
+  trainingBadge.append(
+    document.createTextNode('수련 '),
+    createTrainingProgress(character, { interactive: false }),
+  );
   profile.querySelector('.badges').append(trainingBadge);
 
   function updateRemainingMaterials() {
@@ -95,7 +101,11 @@ export function renderCharacterDetail(container, characterId) {
     const target = profile.querySelector('#remaining-materials');
     target.className = 'training-next-materials';
     renderMaterialList(target, materials, '');
-    renderTrainingSummary(profile.querySelector('.profile-training-summary'), character, { includeTotal: false, includeTitle: false });
+    renderTrainingSummary(
+      profile.querySelector('.profile-training-summary'),
+      character,
+      { includeTotal: false, includeTitle: false },
+    );
     if (!materials.length)
       target.append(document.createTextNode('없음 (수련 완료)'));
   }
@@ -117,6 +127,5 @@ export function renderCharacterDetail(container, characterId) {
       },
     ),
     startLabel: `${character.name} 시작 노드 · 활성 효과 합계`,
-
   });
 }
