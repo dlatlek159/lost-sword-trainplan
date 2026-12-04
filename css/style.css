@@ -894,18 +894,19 @@ p {
 .character-card {
   position: relative;
   min-width: 0;
+  container-type: inline-size;
 }
 .priority-add {
   display: none;
   position: absolute;
-  top: 7px;
-  right: 7px;
-  width: 30px;
-  height: 30px;
+  top: clamp(2px, 3cqw, 6px);
+  right: clamp(2px, 3cqw, 6px);
+  width: clamp(24px, 26cqw, 30px);
+  height: clamp(24px, 26cqw, 30px);
   border: 0;
   border-radius: 0;
   background: transparent;
-  color: var(--ink);
+  color: #73ff00;
   padding: 0;
   line-height: 1;
   place-items: center;
@@ -915,11 +916,9 @@ p {
 }
 .priority-add svg {
   display: block;
+  width: clamp(16px, 20cqw, 22px);
+  height: clamp(16px, 20cqw, 22px);
   pointer-events: none;
-}
-.priority-add:hover,
-.priority-add:focus-visible {
-  color: var(--green);
 }
 .priority-add.is-registered svg {
   transform: rotate(45deg);
@@ -927,7 +926,7 @@ p {
 .priority-add.is-registered,
 .priority-add.is-registered:hover,
 .priority-add.is-registered:focus-visible {
-  color: #c62828;
+  color: #ff3434;
 }
 @media (min-width: 701px) and (max-width: 1200px) {
   .priority-panel {
@@ -1004,8 +1003,12 @@ p {
     min-height: 40px;
   }
   .priority-add {
-    width: 32px;
-    height: 32px;
+    width: clamp(24px, 32cqw, 28px);
+    height: clamp(24px, 32cqw, 28px);
+  }
+  .priority-add svg {
+    width: clamp(14px, 23cqw, 18px);
+    height: clamp(14px, 23cqw, 18px);
   }
 }
 @media (prefers-reduced-motion: reduce) {
