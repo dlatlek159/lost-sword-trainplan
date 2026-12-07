@@ -9,10 +9,10 @@ const stones = {
   electric: ['Shock', '전격'],
   water: ['Water', '빙결'],
   fire: ['Fire', '화염'],
-  grass: ['Nature', '자연'],
-  light: ['Radiance', '광휘'],
+  nature: ['Nature', '자연'],
+  radiance: ['Radiance', '광휘'],
   chaos: ['Chaos', '혼돈'],
-  holy: ['Divinity', '신성'],
+  divinity: ['Divinity', '신성'],
 };
 
 function material(id, name, count) {

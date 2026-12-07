@@ -6,11 +6,11 @@ import { smallNodeOptions, classSkills } from './trainingData.js?v=20261207-3';
 export const elements = {
   electric: { name: '전격', advantage: 'water' },
   water: { name: '빙결', advantage: 'fire' },
-  fire: { name: '화염', advantage: 'grass' },
-  grass: { name: '자연', advantage: 'light' },
-  light: { name: '광휘', advantage: 'chaos' },
+  fire: { name: '화염', advantage: 'nature' },
+  nature: { name: '자연', advantage: 'radiance' },
+  radiance: { name: '광휘', advantage: 'chaos' },
   chaos: { name: '혼돈', advantage: 'electric' },
-  holy: { name: '신성', advantage: null, neutral: true },
+  divinity: { name: '신성', advantage: null, neutral: true },
 };
 export const roles = {
   knight: { name: '기사' },
@@ -27,13 +27,13 @@ export const globalOptions = {
     '상태 이상 저항 증가 1%',
   ],
   fire: ['공격력 증가 3%', '추가 피해 0.5%', '공격력 증가 5%', '추가 피해 1%'],
-  grass: [
+  nature: [
     '생명력 증가 3%',
     '치유량 증가 0.5%',
     '생명력 증가 5%',
     '치유량 증가 1%',
   ],
-  light: ['방어력 증가 3%', '피해 감소 0.5%', '방어력 증가 5%', '피해 감소 1%'],
+  radiance: ['방어력 증가 3%', '피해 감소 0.5%', '방어력 증가 5%', '피해 감소 1%'],
   chaos: [
     '생명력 증가 3%',
     '피해 감소 무시 0.5%',
@@ -106,9 +106,9 @@ const mergeNames = [
 ];
 
 export function createCharacterTree(character) {
-  const isHoly = character.element === 'holy';
+  const isHoly = character.element === 'divinity';
   const variant =
-    character.role === 'healer' ? 'healer' : isHoly ? 'holy' : 'standard';
+    character.role === 'healer' ? 'healer' : isHoly ? 'divinity' : 'standard';
   const nodes = [
     {
       id: 'start',

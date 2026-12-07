@@ -25,9 +25,9 @@ export const filterGroups = [
       ['electric', 'Shock'],
       ['water', 'Water'],
       ['fire', 'Fire'],
-      ['grass', 'Nature'],
-      ['light', 'Radiance'],
-      ['holy', 'Divinity'],
+      ['nature', 'Nature'],
+      ['radiance', 'Radiance'],
+      ['divinity', 'Divinity'],
     ].map(([value, image]) => ({
       value,
       label: elements[value].name,

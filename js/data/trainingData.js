@@ -79,7 +79,7 @@ export const smallNodeOptions = {
       '(상성 대상) 피해 증가 1.8%',
     ],
   ],
-  holy: [
+  divinity: [
     [
       '공격력 60',
       '생명력 증가 2%',
