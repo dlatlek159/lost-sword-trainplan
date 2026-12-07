@@ -115,7 +115,10 @@ export function bindNodeInfoTooltip(container, characterId, treeData) {
     const materials = document.createElement('div');
     materials.className = 'node-info-materials';
     renderMaterialList(materials, node.materials ?? [], '');
-    tooltip.replaceChildren(title, description, materials);
+    const kind = document.createElement('div');
+    kind.className = 'node-info-kind';
+    kind.textContent = node.kind;
+    tooltip.replaceChildren(kind, title, description, materials);
     tooltip.hidden = false;
     anchor.setAttribute('aria-describedby', tooltip.id);
     const rect = anchor.getBoundingClientRect();

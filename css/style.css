@@ -305,6 +305,7 @@ p {
   vertical-align: middle;
   white-space: nowrap;
   letter-spacing: normal;
+  font-size: 14px;
 }
 .node-material img {
   width: 24px;
@@ -413,6 +414,43 @@ p {
 .node.hub[aria-pressed='true'] {
   outline: 3px solid #96b38f;
   outline-offset: 3px;
+}
+.node.icon-node {
+  width: 72px;
+  height: 72px;
+  min-height: 0;
+  padding: 12px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.node.icon-node.hub {
+  width: 84px;
+  height: 84px;
+}
+.training-node-icon {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+  pointer-events: none;
+}
+.node-info-kind {
+  margin-bottom: 4px;
+  color: var(--muted);
+  font-size: 12px;
+}
+@media (max-width: 800px) {
+  .node.icon-node {
+    width: 64px;
+    height: 64px;
+    padding: 10px;
+  }
+  .node.icon-node.hub {
+    width: 76px;
+    height: 76px;
+  }
 }
 .tree-note {
   padding: 14px 24px;

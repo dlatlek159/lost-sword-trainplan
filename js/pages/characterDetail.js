@@ -1,4 +1,4 @@
-import { bindNodeInfoTooltip } from '../components/nodeInfoTooltip.js?v=20261202-4';
+import { bindNodeInfoTooltip } from '../components/nodeInfoTooltip.js?v=20261207-1';
 import {
   createTrainingProgress,
   renderTrainingSummary,
@@ -8,7 +8,7 @@ import { characters } from '../data/characters.js?v=20261202-4';
 import { nodeData } from '../data/nodeData.js?v=20261202-4';
 import { filterGroups } from '../data/filterOptions.js?v=20261202-4';
 import { createCharacterPortrait } from '../components/characterPortrait.js?v=20261202-4';
-import { renderNodeTree } from '../components/nodeTree.js?v=20261202-4';
+import { renderNodeTree } from '../components/nodeTree.js?v=20261207-2';
 import {
   getActiveNodeIds,
   setActiveNodeIds,

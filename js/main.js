@@ -1,5 +1,5 @@
 import { initBackupControls } from "./components/backupControls.js?v=20261202-4";
-import { route } from "./router.js?v=20261202-4";
+import { route } from "./router.js?v=20261207-2";
 import { initPriorityPanel } from "./components/priorityPanel.js?v=20261202-4";
 
 initPriorityPanel({

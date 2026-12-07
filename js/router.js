@@ -1,6 +1,6 @@
 import { characters } from "./data/characters.js?v=20261202-4";
 import { renderCharacterList } from "./pages/characterList.js?v=20261202-4";
-import { renderCharacterDetail } from "./pages/characterDetail.js?v=20261202-4";
+import { renderCharacterDetail } from "./pages/characterDetail.js?v=20261207-2";
 import { setPriorityPageVisible } from "./components/priorityPanel.js?v=20261202-4";
 
 export function route({ focus = false } = {}) {

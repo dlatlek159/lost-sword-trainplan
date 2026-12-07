@@ -1,3 +1,5 @@
+import { getTrainingIcon } from "../data/trainingIcons.js?v=20261207-2";
+
 const SVG_NAMESPACE = "http://www.w3.org/2000/svg";
 let tooltipSequence = 0;
 
@@ -178,6 +180,26 @@ export function renderNodeTree(
     value.className = "value";
     value.textContent = node.value;
     button.append(kind, name, value);
+
+    if (node.id !== startNodeId) {
+      button.classList.add("icon-node");
+      button.setAttribute("aria-label", `${node.kind} · ${node.infoTitle ?? `${node.name} ${node.value}`}`);
+      const iconPath = getTrainingIcon(node);
+      if (iconPath) {
+        const icon = document.createElement("img");
+        icon.src = iconPath;
+        icon.alt = "";
+        icon.className = "training-node-icon";
+        icon.draggable = false;
+        button.replaceChildren(icon);
+      } else {
+        // 자료 미정인 노드도 클릭 및 툴팁으로 확인할 수 있도록 유지합니다.
+        const placeholder = document.createElement("span");
+        placeholder.textContent = "?";
+        placeholder.setAttribute("aria-hidden", "true");
+        button.replaceChildren(placeholder);
+      }
+    }
 
     if (node.id === startNodeId) {
       if (startContent) {
