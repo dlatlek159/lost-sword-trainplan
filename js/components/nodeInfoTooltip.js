@@ -10,7 +10,25 @@ let refresh = () => {};
 let detach = () => {};
 let dismissTimer;
 
+function cancelDismiss() {
+  clearTimeout(dismissTimer);
+  dismissTimer = null;
+}
+
+function scheduleDismiss() {
+  cancelDismiss();
+  const leaving = anchor;
+  dismissTimer = setTimeout(() => {
+    dismissTimer = null;
+    // 이전 노드의 이탈 예약이 새 노드의 설명을 닫지 않도록 합니다.
+    if (anchor !== leaving) return;
+    if (anchor?.matches(':hover') || tooltip?.matches(':hover')) return;
+    hide();
+  }, 120);
+}
+
 function hide() {
+  cancelDismiss();
   anchor?.removeAttribute('aria-describedby');
   anchor = null;
   if (tooltip) tooltip.hidden = true;
@@ -67,8 +85,11 @@ function ensureTooltip() {
   tooltip.setAttribute('role', 'tooltip');
   tooltip.hidden = true;
   document.body.append(tooltip);
-  tooltip.addEventListener('pointerenter', () => clearTimeout(dismissTimer));
-  tooltip.addEventListener('pointerleave', hide);
+  tooltip.addEventListener('pointerenter', cancelDismiss);
+  tooltip.addEventListener('pointerleave', (event) => {
+    if (anchor?.contains(event.relatedTarget)) cancelDismiss();
+    else scheduleDismiss();
+  });
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') hide();
   });
@@ -129,7 +150,7 @@ export function bindNodeInfoTooltip(container, characterId, treeData) {
   const show = (event) => {
     const button = event.target.closest('[data-node]');
     if (!button || button.dataset.node === treeData.initialNodeId) return;
-    clearTimeout(dismissTimer);
+    cancelDismiss();
     if (anchor !== button) {
       hide();
       anchor = button;
@@ -137,15 +158,20 @@ export function bindNodeInfoTooltip(container, characterId, treeData) {
     refresh();
   };
   const leave = (event) => {
-    if (!anchor || anchor.contains(event.relatedTarget)) return;
-    if (event.type === 'focusout') hide();
-    else dismissTimer = setTimeout(hide, 120);
+    // 트리 배경이나 이미 떠난 노드에서 버블링된 이벤트는 무시합니다.
+    if (!anchor?.contains(event.target)) return;
+    if (anchor.contains(event.relatedTarget) || tooltip.contains(event.relatedTarget)) {
+      cancelDismiss();
+      return;
+    }
+    scheduleDismiss();
   };
   container.addEventListener('pointerover', show);
   container.addEventListener('focusin', show);
   container.addEventListener('pointerout', leave);
   container.addEventListener('focusout', leave);
   detach = () => {
+    cancelDismiss();
     container.removeEventListener('pointerover', show);
     container.removeEventListener('focusin', show);
     container.removeEventListener('pointerout', leave);

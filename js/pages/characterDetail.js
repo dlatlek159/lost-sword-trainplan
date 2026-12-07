@@ -1,4 +1,4 @@
-import { bindNodeInfoTooltip } from '../components/nodeInfoTooltip.js?v=20261207-3';
+import { bindNodeInfoTooltip } from '../components/nodeInfoTooltip.js?v=20261207-4';
 import {
   createTrainingProgress,
   renderTrainingSummary,
