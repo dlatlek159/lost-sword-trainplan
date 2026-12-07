@@ -1,6 +1,6 @@
-import { characters } from './characters.js?v=20261202-4';
-import { getNodeMaterials } from './materialData.js?v=20261202-4';
-import { smallNodeOptions, classSkills } from './trainingData.js?v=20261202-4';
+import { characters } from './characters.js?v=20261207-3';
+import { getNodeMaterials } from './materialData.js?v=20261207-3';
+import { smallNodeOptions, classSkills } from './trainingData.js?v=20261207-3';
 
 // advantage는 유리한 상대입니다. 반대 방향은 역상성이며 신성은 항상 중립입니다.
 export const elements = {

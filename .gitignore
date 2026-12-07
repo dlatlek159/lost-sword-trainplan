@@ -22,6 +22,7 @@ Item_Atlas.png
 전체 코드.md
 ##################
 /images/original/
+/tests/
 
 # 이름에 '요구 재화'가 포함된 txt 파일 제외
 *요구 재화*.txt

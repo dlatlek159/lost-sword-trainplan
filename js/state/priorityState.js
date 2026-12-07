@@ -1,5 +1,5 @@
-import { isTrainingComplete, subscribeTraining } from "./trainingState.js?v=20261202-4";
-import { characters } from "../data/characters.js?v=20261202-4";
+import { isTrainingComplete, subscribeTraining } from "./trainingState.js?v=20261207-3";
+import { characters } from "../data/characters.js?v=20261207-3";
 
 export const PRIORITY_STORAGE_KEY = "character-archive.priority.v1";
 const validIds = new Set(characters.map((character) => character.id));
@@ -20,19 +20,34 @@ function completedLast(ids) {
   return [...ids.filter((id) => !isTrainingComplete(id)), ...ids.filter(isTrainingComplete)];
 }
 let priorityIds = completedLast(restore());
+let publishedIds = [];
+let completion = new Map();
+let savedValue = localStorageValue();
+function localStorageValue() {
+  try { return localStorage.getItem(PRIORITY_STORAGE_KEY); } catch { return null; }
+}
 
 function save() {
+  const value = JSON.stringify(priorityIds);
+  if (value === savedValue) return;
   try {
-    localStorage.setItem(PRIORITY_STORAGE_KEY, JSON.stringify(priorityIds));
+    localStorage.setItem(PRIORITY_STORAGE_KEY, value);
+    savedValue = value;
   } catch {
     // 저장소가 차단되거나 가득 찬 경우에도 현재 화면에서 목록을 사용할 수 있습니다.
   }
 }
-save();
+publish();
 
 function publish() {
   priorityIds = completedLast(priorityIds);
+  const nextCompletion = new Map(priorityIds.map((id) => [id, isTrainingComplete(id)]));
+  const changed = priorityIds.length !== publishedIds.length ||
+    priorityIds.some((id, index) => id !== publishedIds[index] || completion.get(id) !== nextCompletion.get(id));
+  completion = nextCompletion;
+  publishedIds = [...priorityIds];
   save();
+  if (!changed) return;
   listeners.forEach((listener) => listener(getPriorityIds()));
 }
 export function getPriorityIds() {
@@ -71,4 +86,8 @@ export function replacePriorityIds(ids) {
 }
 
 // 수련 완료/취소 즉시 순서를 반영하고 자동 저장합니다.
-subscribeTraining(publish);
+subscribeTraining((characterId) => {
+  if (characterId && (!completion.has(characterId) ||
+      completion.get(characterId) === isTrainingComplete(characterId))) return;
+  publish();
+});

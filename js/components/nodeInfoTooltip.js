@@ -1,8 +1,8 @@
 import {
   getActiveNodeIds,
   subscribeTraining,
-} from '../state/trainingState.js?v=20261202-4';
-import { renderMaterialList } from './materialList.js?v=20261202-4';
+} from '../state/trainingState.js?v=20261207-3';
+import { renderMaterialList } from './materialList.js?v=20261207-3';
 
 let tooltip;
 let anchor = null;

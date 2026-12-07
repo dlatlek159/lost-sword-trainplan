@@ -1,20 +1,20 @@
-import { bindNodeInfoTooltip } from '../components/nodeInfoTooltip.js?v=20261207-1';
+import { bindNodeInfoTooltip } from '../components/nodeInfoTooltip.js?v=20261207-3';
 import {
   createTrainingProgress,
   renderTrainingSummary,
-} from '../components/trainingProgress.js?v=20261202-4';
-import { renderMaterialList } from '../components/materialList.js?v=20261202-4';
-import { characters } from '../data/characters.js?v=20261202-4';
-import { nodeData } from '../data/nodeData.js?v=20261202-4';
-import { filterGroups } from '../data/filterOptions.js?v=20261202-4';
-import { createCharacterPortrait } from '../components/characterPortrait.js?v=20261202-4';
-import { renderNodeTree } from '../components/nodeTree.js?v=20261207-2';
+} from '../components/trainingProgress.js?v=20261207-3';
+import { renderMaterialList } from '../components/materialList.js?v=20261207-3';
+import { characters } from '../data/characters.js?v=20261207-3';
+import { nodeData } from '../data/nodeData.js?v=20261207-3';
+import { filterGroups } from '../data/filterOptions.js?v=20261207-3';
+import { createCharacterPortrait } from '../components/characterPortrait.js?v=20261207-3';
+import { renderNodeTree } from '../components/nodeTree.js?v=20261207-3';
 import {
   getActiveNodeIds,
   setActiveNodeIds,
   getTrainingSummary,
   getRemainingTrainingMaterials,
-} from '../state/trainingState.js?v=20261202-4';
+} from '../state/trainingState.js?v=20261207-3';
 
 export function renderCharacterDetail(container, characterId) {
   const character = characters.find((item) => item.id === characterId);

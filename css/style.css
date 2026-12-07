@@ -203,6 +203,9 @@ p {
   letter-spacing: 1px;
 }
 .character-name {
+  flex-wrap: nowrap;
+  column-gap: 4px;
+  row-gap: 2px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -210,11 +213,6 @@ p {
   padding: 0 2px;
   font-size: 14px;
   font-weight: 700;
-}
-.character-name span:last-child {
-  color: #8d998c;
-  font-size: 12px;
-  font-weight: 400;
 }
 .footer {
   margin-top: 38px;
@@ -250,6 +248,10 @@ p {
   align-items: start;
 }
 .profile {
+  position: sticky;
+  top: 102px;
+  max-height: calc(100dvh - 126px);
+  overflow-y: auto;
   background: rgba(255, 255, 255);
   border: 1px solid var(--line);
   border-radius: 16px;
@@ -497,9 +499,6 @@ p {
     left: 8px;
     top: 5px;
   }
-  .character-name span:last-child {
-    display: none;
-  }
 }
 @media (max-width: 480px) {
   main {
@@ -552,7 +551,6 @@ p {
   }
   .character-name {
     font-size: 12px;
-    justify-content: center;
   }
   .footer {
     font-size: 12px;
@@ -594,7 +592,10 @@ p {
   top: 100%;
   left: 50%;
   transform: translateX(-50%);
-  width: 240px;
+  width: 280px;
+  max-height: min(460px, 55vh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 16px;
   border: 1px solid #527362;
   border-radius: 10px;
@@ -638,22 +639,6 @@ p {
   border: 2px solid var(--green);
 }
 
-/* 긴 수련 트리에서도 선택한 노드의 설명을 함께 확인합니다. */
-.profile {
-  position: sticky;
-  top: 102px;
-  max-height: calc(100dvh - 126px);
-  overflow-y: auto;
-}
-#option-description {
-  white-space: pre-line;
-}
-.node-tooltip {
-  width: 280px;
-  max-height: min(460px, 55vh);
-  overflow-y: auto;
-  overscroll-behavior: contain;
-}
 .node-tooltip-section {
   display: block;
 }
@@ -900,15 +885,6 @@ p {
   font-weight: 700;
   overflow-wrap: anywhere;
 }
-.priority-complete {
-  display: block;
-  font-size: 12px;
-  color: var(--muted);
-}
-.is-complete .priority-complete {
-  color: var(--green);
-  font-weight: 700;
-}
 .priority-actions {
   position: absolute;
   top: 12px;
@@ -1140,16 +1116,6 @@ p {
   }
 }
 
-/* 긴 수련 상태도 작은 카드에서 줄바꿈하여 표시합니다. */
-.character-name {
-  flex-wrap: wrap;
-  column-gap: 8px;
-  row-gap: 2px;
-}
-.character-name span.character-training-progress {
-  display: inline;
-  overflow-wrap: anywhere;
-}
 
 @media (min-width: 701px) {
   .priority-open .priority-shell {
@@ -1183,14 +1149,6 @@ p {
   width: var(--training-star-size);
   height: var(--training-star-size);
   flex: 0 0 var(--training-star-size);
-}
-.character-card {
-  container-type: inline-size;
-}
-.character-name {
-  flex-wrap: nowrap;
-  justify-content: space-between;
-  column-gap: 4px;
 }
 .character-name-link {
   min-width: 0;

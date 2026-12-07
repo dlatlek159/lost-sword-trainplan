@@ -1,14 +1,14 @@
-import { createTrainingProgress } from "./trainingProgress.js?v=20261202-4";
-import { characters } from "../data/characters.js?v=20261202-4";
-import { createCharacterPortrait } from "./characterPortrait.js?v=20261202-4";
+import { createTrainingProgress } from "./trainingProgress.js?v=20261207-3";
+import { characters } from "../data/characters.js?v=20261207-3";
+import { createCharacterPortrait } from "./characterPortrait.js?v=20261207-3";
 import {
   getPriorityIds,
   addPriority,
   removePriority,
   movePriority,
   subscribePriority,
-} from "../state/priorityState.js?v=20261202-4";
-import { isTrainingComplete, subscribeTraining } from "../state/trainingState.js?v=20261202-4";
+} from "../state/priorityState.js?v=20261207-3";
+import { isTrainingComplete } from "../state/trainingState.js?v=20261207-3";
 
 const DRAG_TYPE = "application/x-character-priority";
 const byId = new Map(characters.map((character) => [character.id, character]));
@@ -120,12 +120,15 @@ export function initPriorityPanel({ workspace, host, toggle }) {
     button.disabled = disabled;
     return button;
   }
+  const rowsById = new Map();
   function render() {
     const focused = list.contains(document.activeElement) ? document.activeElement : null;
     const focusId = focused?.closest("[data-priority-id]")?.dataset.priorityId;
     const focusAction = focused?.dataset.action;
     const ids = getPriorityIds();
     const rows = ids.map((id, index) => {
+      const existing = rowsById.get(id);
+      if (existing) return existing;
       const character = byId.get(id);
       const item = document.createElement("li");
       item.className = "priority-item";
@@ -157,9 +160,21 @@ export function initPriorityPanel({ workspace, host, toggle }) {
         actionButton("remove", `우선순위에서 ${character.name} 삭제`, "×"),
       );
       item.append(handle, rank, portrait, info, actions);
+      rowsById.set(id, item);
       return item;
     });
-    list.replaceChildren(...rows);
+    const retained = new Set(ids);
+    for (const [id, row] of rowsById) {
+      if (!retained.has(id)) { row.remove(); rowsById.delete(id); }
+    }
+    rows.forEach((row, index) => {
+      const complete = isTrainingComplete(ids[index]);
+      row.classList.toggle("is-complete", complete);
+      const rank = row.querySelector(".priority-rank");
+      const label = complete ? "" : `${index + 1}순위`;
+      if (rank.textContent !== label) rank.textContent = label;
+      if (list.children[index] !== row) list.insertBefore(row, list.children[index] ?? null);
+    });
     empty.hidden = ids.length > 0;
     toggle.textContent = `우선순위 ${ids.length}`;
     if (focusId && focusAction) {
@@ -243,7 +258,6 @@ export function initPriorityPanel({ workspace, host, toggle }) {
 
   });
   const unsubscribePriority = subscribePriority(render);
-  const unsubscribeTraining = subscribeTraining(render);
   render();
   setOpen(false);
   controller = {
@@ -260,7 +274,7 @@ export function initPriorityPanel({ workspace, host, toggle }) {
       window.removeEventListener("resize", scheduleAlignment);
       cancelAnimationFrame(alignmentFrame);
       unsubscribePriority();
-      unsubscribeTraining();
+      rowsById.clear();
     },
   };
   return controller;

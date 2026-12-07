@@ -1,19 +1,19 @@
 import {
   isTrainingComplete,
   subscribeTraining,
-} from '../state/trainingState.js?v=20261202-4';
-import { createTrainingProgress } from '../components/trainingProgress.js?v=20261202-4';
-import { characters } from '../data/characters.js?v=20261202-4';
-import { createCharacterPortrait } from '../components/characterPortrait.js?v=20261202-4';
-import { filterGroups } from '../data/filterOptions.js?v=20261202-4';
-import { renderCharacterFilters } from '../components/characterFilters.js?v=20261202-4';
+} from '../state/trainingState.js?v=20261207-3';
+import { createTrainingProgress } from '../components/trainingProgress.js?v=20261207-3';
+import { characters } from '../data/characters.js?v=20261207-3';
+import { createCharacterPortrait } from '../components/characterPortrait.js?v=20261207-3';
+import { filterGroups } from '../data/filterOptions.js?v=20261207-3';
+import { renderCharacterFilters } from '../components/characterFilters.js?v=20261207-3';
 import {
   addPriority,
   removePriority,
   getPriorityIds,
   subscribePriority,
-} from '../state/priorityState.js?v=20261202-4';
-import { bindPriorityDragSource } from '../components/priorityPanel.js?v=20261202-4';
+} from '../state/priorityState.js?v=20261207-3';
+import { bindPriorityDragSource } from '../components/priorityPanel.js?v=20261207-3';
 
 // 상세 화면을 방문했다 돌아와도 선택한 필터를 유지합니다.
 const selectedFilters = { role: new Set(), element: new Set() };
@@ -34,7 +34,15 @@ function syncPriorityButtons() {
   });
 }
 subscribePriority(syncPriorityButtons);
-subscribeTraining(() => {
+const completion = new Map(characters.map(({ id }) => [id, isTrainingComplete(id)]));
+subscribeTraining((characterId) => {
+  if (characterId) {
+    const complete = isTrainingComplete(characterId);
+    if (completion.get(characterId) === complete) return;
+    completion.set(characterId, complete);
+  } else {
+    characters.forEach(({ id }) => completion.set(id, isTrainingComplete(id)));
+  }
   const home = document.getElementById('home');
   if (home && !home.hidden) renderCards(home);
 });
@@ -62,6 +70,12 @@ function releaseDateKey(value) {
     : '';
 }
 
+const releaseDates = new WeakMap();
+function cachedReleaseDate(character) {
+  if (!releaseDates.has(character)) releaseDates.set(character, releaseDateKey(character.releaseDate));
+  return releaseDates.get(character);
+}
+
 // 성급 내림차순 → 같은 성급에서 미완료 우선 → 출시일 내림차순 → ID 알파벳순.
 export function compareCharacters(a, b) {
   const starDifference = b.stars - a.stars;
@@ -69,8 +83,8 @@ export function compareCharacters(a, b) {
   const completionDifference =
     Number(isTrainingComplete(a.id)) - Number(isTrainingComplete(b.id));
   if (completionDifference !== 0) return completionDifference;
-  const aDate = releaseDateKey(a.releaseDate);
-  const bDate = releaseDateKey(b.releaseDate);
+  const aDate = cachedReleaseDate(a);
+  const bDate = cachedReleaseDate(b);
   if (aDate !== bDate) return aDate > bDate ? -1 : 1;
   return (
     a.id.localeCompare(b.id, 'en', { sensitivity: 'base' }) ||
@@ -79,6 +93,8 @@ export function compareCharacters(a, b) {
 }
 
 function renderCards(container) {
+  const grid = container.querySelector('#grid');
+  const existing = new Map([...grid.children].map((card) => [card.dataset.characterId, card]));
   const visibleCharacters = characters.filter((character) =>
     Object.entries(selectedFilters).every(
       ([key, values]) => values.size === 0 || values.has(character[key]),
@@ -86,7 +102,9 @@ function renderCards(container) {
   );
   visibleCharacters.sort(compareCharacters);
   const cards = visibleCharacters.map((character) => {
+    if (existing.has(character.id)) return existing.get(character.id);
     const wrapper = document.createElement('div');
+    wrapper.dataset.characterId = character.id;
     wrapper.className = 'character-card';
     const card = document.createElement('a');
     card.className = 'character';
@@ -121,7 +139,11 @@ function renderCards(container) {
     return wrapper;
   });
 
-  container.querySelector('#grid').replaceChildren(...cards);
+  const retained = new Set(cards);
+  for (const card of existing.values()) if (!retained.has(card)) card.remove();
+  cards.forEach((card, index) => {
+    if (grid.children[index] !== card) grid.insertBefore(card, grid.children[index] ?? null);
+  });
   syncPriorityButtons();
   const hasFilter = Object.values(selectedFilters).some(
     (values) => values.size > 0,

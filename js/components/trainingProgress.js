@@ -1,5 +1,5 @@
-import { renderMaterialList } from './materialList.js?v=20261202-4';
-import { getTrainingProgress, getTrainingTooltipSummary, subscribeTraining } from '../state/trainingState.js?v=20261202-4';
+import { renderMaterialList } from './materialList.js?v=20261207-3';
+import { getTrainingProgress, getTrainingTooltipSummary, subscribeTraining } from '../state/trainingState.js?v=20261207-3';
 
 const NS = 'http://www.w3.org/2000/svg';
 const STAR_PATH = 'M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z';
@@ -160,7 +160,19 @@ function showTooltip(button) {
 
 function update(button) {
   const progress = getTrainingProgress(button.dataset.trainingCharacter);
-  button.replaceChildren(...progress.stars.map(createStar));
+  if (!button.children.length) button.append(...progress.stars.map(createStar));
+  else progress.stars.forEach(({ normal, awakening }, index) => {
+    const stops = awakening > 0
+      ? [[0, 'awakening'], [awakening, 'awakening'], [awakening, 'normal'], [1, 'normal']]
+      : [[0, 'normal'], [normal, 'normal'], [normal, 'inactive'], [1, 'inactive']];
+    button.children[index].querySelectorAll('stop').forEach((stop, stopIndex) => {
+      const [offset, color] = stops[stopIndex];
+      const value = `${offset * 100}%`;
+      const fill = `var(--training-${color})`;
+      if (stop.getAttribute('offset') !== value) stop.setAttribute('offset', value);
+      if (stop.style.stopColor !== fill) stop.style.stopColor = fill;
+    });
+  });
   button.setAttribute('aria-label', `${button.dataset.characterName} 수련 진행 상태 ${progress.active}/${progress.total}${progress.complete ? ', 각성 완료' : ''}`);
 }
 
@@ -192,8 +204,11 @@ export function createTrainingProgress(character, { interactive = true } = {}) {
 }
 
 // 살아 있는 컴포넌트만 갱신하므로 페이지 교체 시 구독이 누적되지 않습니다.
-subscribeTraining(() => {
-  document.querySelectorAll('.training-progress').forEach(update);
-  if (trigger?.isConnected) showTooltip(trigger);
-  else hideTooltip();
+subscribeTraining((characterId) => {
+  const selector = characterId
+    ? `.training-progress[data-training-character="${CSS.escape(characterId)}"]`
+    : '.training-progress';
+  document.querySelectorAll(selector).forEach(update);
+  if (trigger && !trigger.isConnected) hideTooltip();
+  else if (trigger && (!characterId || trigger.dataset.trainingCharacter === characterId)) showTooltip(trigger);
 });

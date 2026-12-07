@@ -1,4 +1,4 @@
-import { getTrainingIcon } from "../data/trainingIcons.js?v=20261207-2";
+import { getTrainingIcon } from "../data/trainingIcons.js?v=20261207-3";
 
 const SVG_NAMESPACE = "http://www.w3.org/2000/svg";
 let tooltipSequence = 0;
@@ -151,15 +151,20 @@ export function renderNodeTree(
     onSelect(node);
   }
 
+  function toggleClass(element, name, value) {
+    if (element.classList.contains(name) !== value) element.classList.toggle(name, value);
+  }
   function updateState() {
     buttons.forEach((button, id) => {
-      button.setAttribute("aria-pressed", String(activeNodeIds.has(id)));
-      button.classList.toggle("is-selected", id === selectedNodeId && activeNodeIds.has(id));
+      const pressed = String(activeNodeIds.has(id));
+      if (button.getAttribute("aria-pressed") !== pressed) button.setAttribute("aria-pressed", pressed);
+      toggleClass(button, "is-selected", id === selectedNodeId && activeNodeIds.has(id));
     });
     connectionPaths.forEach(({ fromId, toId, path }) => {
-      path.classList.toggle("is-active", activeNodeIds.has(fromId) && activeNodeIds.has(toId));
+      toggleClass(path, "is-active", activeNodeIds.has(fromId) && activeNodeIds.has(toId));
     });
-    updateTooltip();
+    const start = buttons.get(startNodeId);
+    if (start?.matches(':hover, :focus-visible') && !start.classList.contains('tooltip-dismissed')) updateTooltip();
   }
 
   for (const node of nodes) {
@@ -209,7 +214,10 @@ export function renderNodeTree(
       button.setAttribute("aria-label", startLabel || `${node.kind} ${node.name} ${node.value}`);
       button.setAttribute("aria-describedby", tooltip.id);
       button.append(tooltip);
-      const restoreTooltip = () => button.classList.remove("tooltip-dismissed");
+      const restoreTooltip = () => {
+        button.classList.remove("tooltip-dismissed");
+        updateTooltip();
+      };
       button.addEventListener("mouseenter", restoreTooltip);
       button.addEventListener("focus", restoreTooltip);
     }
