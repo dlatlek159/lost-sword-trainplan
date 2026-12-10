@@ -13,7 +13,7 @@ import {
   getPriorityIds,
   subscribePriority,
 } from '../state/priorityState.js?v=20261207-3';
-import { bindPriorityDragSource } from '../components/priorityPanel.js?v=20261207-3';
+import { bindPriorityDragSource } from '../components/priorityPanel.js?v=20261210-3';
 
 // 상세 화면을 방문했다 돌아와도 선택한 필터를 유지합니다.
 const selectedFilters = { role: new Set(), element: new Set() };

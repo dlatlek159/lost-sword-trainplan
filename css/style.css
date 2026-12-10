@@ -845,6 +845,13 @@ p {
 .priority-item.drop-before {
   box-shadow: inset 0 3px var(--green);
 }
+.priority-item {
+  transition: background-color 150ms ease;
+}
+.priority-list:not(.hints-paused) .priority-item:hover,
+.priority-item:has(:focus-visible) {
+  background-color: #e8ece6;
+}
 .priority-item.drop-after {
   box-shadow: inset 0 -3px var(--green);
 }
@@ -881,6 +888,8 @@ p {
 }
 .priority-name {
   display: block;
+  width: fit-content;
+  max-width: 100%;
   font-size: 14px;
   font-weight: 700;
   overflow-wrap: anywhere;
