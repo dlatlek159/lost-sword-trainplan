@@ -1,6 +1,6 @@
 import { createTrainingProgress } from './trainingProgress.js?v=20261207-3';
 import { characters } from '../data/characters.js?v=20261207-3';
-import { createCharacterPortrait } from './characterPortrait.js?v=20261207-3';
+import { createCharacterPortrait } from './characterPortrait.js?v=20261212-4';
 import {
   getPriorityIds,
   addPriority,

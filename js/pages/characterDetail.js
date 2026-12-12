@@ -1,3 +1,4 @@
+import { createTranscendenceControl } from '../components/transcendence.js?v=20261212-4';
 import { bindNodeInfoTooltip } from '../components/nodeInfoTooltip.js?v=20261207-4';
 import {
   createTrainingProgress,
@@ -7,7 +8,7 @@ import { renderMaterialList } from '../components/materialList.js?v=20261207-3';
 import { characters } from '../data/characters.js?v=20261207-3';
 import { nodeData } from '../data/nodeData.js?v=20261207-3';
 import { filterGroups } from '../data/filterOptions.js?v=20261207-3';
-import { createCharacterPortrait } from '../components/characterPortrait.js?v=20261207-3';
+import { createCharacterPortrait } from '../components/characterPortrait.js?v=20261212-4';
 import { renderNodeTree } from '../components/nodeTree.js?v=20261207-3';
 import {
   getActiveNodeIds,
@@ -28,7 +29,7 @@ export function renderCharacterDetail(container, characterId) {
     </div>
     <div class="detail-layout">
       <aside class="profile" id="profile">
-        <h2></h2>
+        <div class="profile-name-row"><h2></h2></div>
         <div class="badges"></div>
         <section class="info profile-training-summary" aria-label="수련 진행 상태" aria-live="polite"></section>
         <section class="info remaining-materials" aria-labelledby="remaining-materials-title">
@@ -54,6 +55,7 @@ export function renderCharacterDetail(container, characterId) {
     createCharacterPortrait(character, characters.indexOf(character)),
   );
   profile.querySelector('h2').textContent = character.name;
+  profile.querySelector('.profile-name-row').append(createTranscendenceControl(character));
 
   const element = filterGroups
     .find((group) => group.key === 'element')

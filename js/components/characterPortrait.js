@@ -1,8 +1,10 @@
+import { createTranscendenceBadge } from './transcendence.js?v=20261212-4';
+
 // 목록과 상세에서 같은 이미지 UI를 재사용합니다.
 export function createCharacterPortrait(
   character,
   index,
-  { tagName = 'div' } = {},
+  { tagName = 'div', showTranscendence = false } = {},
 ) {
   const portrait = document.createElement(tagName);
   portrait.className = `portrait rarity-${character.stars}`;
@@ -26,10 +28,9 @@ export function createCharacterPortrait(
     portrait.append(image);
   }
 
-  const number = document.createElement('span');
-  number.className = 'portrait-number';
-  number.textContent = String(index + 1).padStart(2, '0');
-  portrait.append(number);
+  if (showTranscendence) {
+    portrait.append(createTranscendenceBadge(character));
+  }
 
   return portrait;
 }
